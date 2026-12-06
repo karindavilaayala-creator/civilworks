@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block public %}<div class="auth"><div class="card verify"><div class="big-e">🚧</div><h2>{{ code }}</h2><p class="muted" style="margin:10px 0 20px">{{ msg }}</p><a class="btn btn-pink" href="/">Volver al inicio</a></div></div>{% endblock %}
+{% block content %}<div class="card verify"><div class="big-e">🚧</div><h2>{{ code }}</h2><p class="muted" style="margin:10px 0 20px">{{ msg }}</p><a class="btn btn-pink" href="{{ url_for('dashboard') }}">Volver al dashboard</a></div>{% endblock %}

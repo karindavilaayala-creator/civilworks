@@ -1,0 +1,39 @@
+/* CIVIL WORKS · SIDEBAR 3D PRO — relieve por CSS, sin dependencias. */
+@media screen {
+.sidebar{
+ background:radial-gradient(ellipse at 12% 0,rgba(134,106,218,.2),transparent 46%),linear-gradient(105deg,#26344e 0%,#17243c 9%,#142039 86%,#293b58 98%,#101b30 100%);
+ border-right:1px solid #435574;
+ box-shadow:inset 2px 0 rgba(219,231,255,.11),inset -3px 0 5px rgba(4,11,23,.55),10px 0 0 rgba(6,13,26,.24),18px 0 45px rgba(0,0,0,.25);
+ padding:22px 15px;scrollbar-width:thin;isolation:isolate;
+}
+.sidebar:before{opacity:1;background:linear-gradient(90deg,rgba(232,238,255,.05),transparent 13%,transparent 92%,rgba(207,227,255,.06)),radial-gradient(ellipse at top,rgba(120,124,245,.12),transparent 60%);border-radius:0;pointer-events:none}
+.sidebar .brand{padding:15px 7px;margin-bottom:10px;border-radius:18px;border:1px solid rgba(172,192,233,.33);background:linear-gradient(145deg,#384563 0%,#273451 44%,#1d2943 100%);box-shadow:inset 0 1px rgba(244,240,255,.25),inset 0 -2px rgba(8,14,28,.5),0 5px 0 #0d172b,0 8px 0 rgba(84,102,139,.2),0 13px 22px rgba(0,0,0,.25);transform:perspective(650px) rotateX(2deg)}
+.sidebar .brand .logo-svg{filter:drop-shadow(0 3px 1px rgba(0,0,0,.55)) drop-shadow(0 0 11px rgba(204,137,222,.16))}
+.sidebar .brand .logo-text{text-shadow:0 2px 0 #11192d,0 4px 10px rgba(0,0,0,.35)}
+.sidebar-brand-note{margin:16px 1px 14px;padding:10px 9px;border-color:rgba(153,184,222,.23);background:linear-gradient(130deg,rgba(22,36,60,.95),rgba(13,24,43,.95));box-shadow:inset 0 2px 5px rgba(0,0,0,.3),0 1px rgba(217,229,255,.12);border-radius:11px}
+.sidebar-version{color:#a7e8f0;border-color:rgba(116,194,217,.35);background:rgba(128,211,233,.06)}
+.sidebar-user-card{margin:0 1px 20px;padding:14px 11px;gap:11px;border:1px solid rgba(207,167,230,.35);border-radius:16px;background:linear-gradient(140deg,#3b3458 0%,#2b304f 50%,#232c47 100%);box-shadow:inset 0 1px rgba(243,224,255,.18),inset 0 -2px rgba(3,11,26,.35),0 4px 0 #10192d,0 9px 16px rgba(0,0,0,.22)}
+.sidebar-user-avatar{width:41px;height:41px;border-color:var(--user-accent,#e4b5ed);box-shadow:0 0 0 3px #18213a,0 0 0 4px rgba(218,193,238,.2),0 5px 10px rgba(0,0,0,.4)}
+.sidebar-user-copy b{color:#fff;font-size:.77rem;text-shadow:0 1px 2px #11182d}.sidebar-user-copy small{color:#c3c9de;font-size:.6rem}.sidebar-crown{color:#ead49c;text-shadow:0 2px 0 #766139,0 4px 7px rgba(0,0,0,.5)}
+.sidebar-nav-label{display:flex;align-items:center;gap:9px;margin:0 1px 12px;padding:11px 12px;border:1px solid rgba(171,185,224,.18);border-radius:10px;background:linear-gradient(180deg,#101b31,#1c2944);box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 1px rgba(218,229,255,.1);color:#c6d2ee;font-size:.61rem;letter-spacing:1.5px;text-shadow:0 1px 2px #000}
+.sidebar-nav-label:before{content:'▦';display:grid;place-items:center;font-size:1rem;line-height:1;color:#c3aff2;text-shadow:0 2px 0 #554570}
+.sidebar .nav>a,.sidebar .nav details>summary{margin:0 0 11px;min-height:49px;padding:10px 11px;border:1px solid rgba(130,152,197,.27);border-radius:12px;background:linear-gradient(155deg,#33425f 0%,#273652 32%,#202e48 74%,#1c2941 100%);color:#e0e6f6;box-shadow:inset 0 1px rgba(229,237,255,.15),inset 0 -1px rgba(4,13,29,.55),0 3px 0 #0e182d,0 4px 0 rgba(95,116,156,.16),0 7px 10px rgba(0,0,0,.18);transform:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease;overflow:visible;font-size:.8rem;gap:9px}
+.sidebar .nav>a:before,.sidebar .nav details>summary:before{display:block;content:'';position:absolute;inset:1px 9px auto;height:1px;opacity:.7;background:linear-gradient(90deg,transparent,rgba(209,225,255,.22),transparent);pointer-events:none}
+.sidebar .nav .ico{width:30px;height:30px;margin-right:0;flex:none;border-radius:9px;background:linear-gradient(140deg,#40506e,#25344e);border:1px solid rgba(175,197,232,.2);box-shadow:inset 0 1px rgba(241,246,255,.14),0 2px 0 #132039,0 4px 5px rgba(0,0,0,.25);font-size:1.02rem;filter:none;transition:transform .2s}
+.sidebar .nav>a:hover,.sidebar .nav details>summary:hover{transform:translateY(-2px);border-color:rgba(189,171,238,.6);background:linear-gradient(140deg,#414d72,#303d60 55%,#263552);box-shadow:inset 0 1px rgba(242,233,255,.25),0 5px 0 #111a30,0 7px 0 rgba(164,140,219,.12),0 11px 17px rgba(0,0,0,.25);color:#fff}
+.sidebar .nav>a:active,.sidebar .nav details>summary:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.24),0 1px 0 #0e182d}
+.sidebar .nav>a.active{border-color:rgba(220,180,241,.66);background:linear-gradient(130deg,#785297 0%,#65518c 38%,#474a7f 100%);box-shadow:inset 0 1px rgba(255,233,255,.35),inset 3px 0 #edc4f3,inset 0 -1px rgba(21,16,45,.5),0 4px 0 #302440,0 6px 0 rgba(228,182,245,.1),0 9px 19px rgba(7,9,25,.32);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sidebar .nav>a.active .ico{background:linear-gradient(140deg,#a37dbb,#6a568d);border-color:rgba(243,208,251,.37);box-shadow:inset 0 1px rgba(255,236,255,.3),0 2px 0 #42335a,0 4px 7px rgba(0,0,0,.2)}
+.sidebar .nav>a:hover .ico,.sidebar .nav details>summary:hover .ico{transform:translateY(-1px);filter:none}
+.sidebar .nav details[open]>summary{background:linear-gradient(145deg,#474565,#333958);border-color:rgba(176,157,220,.43)}
+.sidebar .nav .caret{color:#bbcae9;text-shadow:0 2px 1px #0a1427}
+.sidebar .nav .sub{margin:0 1px 14px 14px;padding:8px 6px 5px 10px;border:1px solid rgba(108,133,179,.25);border-left:2px solid #8579b2;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#101a30,#15213a);box-shadow:inset 0 3px 8px rgba(0,0,0,.25),0 1px rgba(230,235,255,.08)}
+.sidebar .nav .sub a{padding:8px 7px;margin:3px 0 7px;min-height:37px;gap:6px;border-radius:8px;background:linear-gradient(145deg,rgba(55,69,103,.85),rgba(32,46,75,.85));border:1px solid rgba(137,162,205,.14);color:#cbd7f0;box-shadow:inset 0 1px rgba(228,234,255,.05),0 2px 0 #0c1629;font-size:.68rem;transform:none;overflow:visible}
+.sidebar .nav .sub a:hover{background:linear-gradient(135deg,#454968,#303c60);border-color:rgba(177,157,230,.4);color:#fff;transform:translateX(2px);box-shadow:0 2px 0 #121a30}
+.sidebar .nav .sub a.active{background:linear-gradient(120deg,#64496f,#3b4165);border-color:rgba(213,167,231,.48);box-shadow:inset 2px 0 #dcafe9,0 2px 0 #21182e;color:#fff}
+.sidebar .nav .sub a b{min-width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#4b5472,#303e5b);box-shadow:inset 0 1px rgba(224,227,255,.15),0 2px 2px rgba(0,0,0,.25);color:#e3d2f5;margin-right:0;font-size:.61rem;flex-shrink:0}
+.sidebar-motto{margin:22px 1px 17px;padding:17px 10px;border:1px solid rgba(165,163,210,.25);border-radius:16px;background:radial-gradient(ellipse at 50% 0,rgba(175,142,217,.14),transparent 78%),linear-gradient(145deg,#263550,#18253d);box-shadow:inset 0 1px rgba(211,222,255,.13),inset 0 -1px rgba(1,10,23,.6),0 4px 0 #0f192b,0 10px 18px rgba(0,0,0,.2)}
+.sidebar-motto-art{filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}.sidebar-motto p{color:#e6c5e8;text-shadow:0 2px 0 #17203a;font-size:1.12rem}.sidebar-motto small{color:#aebdd7;line-height:1.6}.sidebar-footer-line{padding-top:14px;border-color:rgba(151,176,216,.22);text-shadow:0 1px 1px #000;font-size:.5rem;letter-spacing:.5px}.sidebar-footer-line span{text-shadow:none;color:#c4a7e4}
+@media(max-width:900px){.sidebar{background:radial-gradient(ellipse at top left,rgba(126,104,197,.17),transparent 50%),linear-gradient(105deg,#26344e,#17243c 12%,#142039 90%,#293b58);box-shadow:inset -3px 0 5px rgba(4,11,23,.5),12px 0 45px rgba(0,0,0,.4)}.sidebar .nav>a:hover,.sidebar .nav details>summary:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.sidebar *, .sidebar *:before{transition:none!important;animation:none!important}}
+}

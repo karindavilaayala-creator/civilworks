@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Civil Works ERP & BIM{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/relieve-original.css') }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+{% block head %}{% endblock %}
+</head>
+<body>
+<div class="nebula"></div><div class="blueprint"></div><canvas id="stars"></canvas><div id="floaters"></div>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}<i data-flash="{{ c }}" data-msg="{{ m }}" hidden></i>{% endfor %}{% endwith %}
+
+{% if user and not bare %}
+<div class="shell">
+  <aside class="sidebar">
+    <a href="{{ url_for('dashboard') }}" class="brand">
+      {% with cls='', uid='s' %}{% include '_logo.html' %}{% endwith %}
+    </a>
+    <div class="sidebar-brand-note">
+      <span class="sidebar-live-dot"></span>
+      <span><b>ULTRA PRO ERP · BIM</b><small>Centro de ingeniería civil</small></span>
+      <span class="sidebar-version">v1.0</span>
+    </div>
+    <div class="sidebar-user-card">
+      <div class="sidebar-user-avatar" style="--user-accent:{{ user.color }}">
+        {% if user.foto %}<img src="{{ url_for('static', filename=user.foto) }}" alt="Foto de {{ user.nombre }}">{% else %}{{ user.avatar }}{% endif %}
+      </div>
+      <div class="sidebar-user-copy"><b>{{ user.nombre }}</b><small>{{ user.rol }} · En línea</small></div>
+      <span class="sidebar-crown">✦</span>
+    </div>
+    <div class="sidebar-nav-label">MENÚ PRINCIPAL</div>
+    <nav class="nav">
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint=='dashboard' }}"><span class="ico">🏠</span>Inicio</a>
+      <a href="{{ url_for('tareas') }}" class="{{ 'active' if request.endpoint=='tareas' }}"><span class="ico">📋</span>Tareas &amp; Backlog</a>
+      <a href="{{ url_for('calendario') }}" class="{{ 'active' if request.endpoint=='calendario' }}"><span class="ico">🗓️</span>Calendario</a>
+      <details {{ 'open' if request.endpoint in ('modulo','modulos') }}>
+        <summary><span class="ico">🧱</span>20 Módulos<span class="caret">▸</span></summary>
+        <div class="sub">
+          <a href="{{ url_for('modulos') }}"><b>★</b> Ver todos</a>
+          {% for m in MODULOS %}<a href="{{ url_for('modulo', n=m.n) }}" class="{{ 'active' if request.view_args and request.view_args.get('n')==m.n and request.endpoint=='modulo' }}"><b>{{ m.n }}</b>{{ m.emoji }} {{ m.nombre.split(' & ')[0].split(',')[0][:26] }}</a>{% endfor %}
+        </div>
+      </details>
+      <a href="{{ url_for('reportes') }}" class="{{ 'active' if request.endpoint=='reportes' }}"><span class="ico">📊</span>10 Reportes PDF</a>
+      <a href="{{ url_for('fundamentos') }}" class="{{ 'active' if request.endpoint=='fundamentos' }}"><span class="ico">📐</span>Fundamentos</a>
+      <a href="{{ url_for('notificaciones') }}" class="{{ 'active' if request.endpoint=='notificaciones' }}"><span class="ico">🔔</span>Notificaciones</a>
+      <a href="{{ url_for('perfil') }}" class="{{ 'active' if request.endpoint=='perfil' }}"><span class="ico">👷‍♀️</span>Mi perfil</a>
+      <a href="{{ url_for('logout') }}"><span class="ico">🚪</span>Salir</a>
+    </nav>
+    <div class="sidebar-motto">
+      <span class="sidebar-motto-art">🏗️ ✦ 💜</span>
+      <p>“Sueña, diseña<br>y construye”</p>
+      <small>La ingeniería construye futuro.</small>
+    </div>
+    <div class="sidebar-footer-line"><span>✦</span> CIVIL WORKS ULTRA PRO <span>♡</span></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-icon burger" aria-label="Menú">☰</button>
+      <h1>{% block pagetitle %}Civil Works{% endblock %}</h1>
+      <div class="topbar-system-status"><i></i><span>SISTEMA OPERATIVO</span></div>
+      <div class="rel">
+        <button class="btn btn-icon bell" id="bell" data-panel="panelNotif" aria-label="Notificaciones">🔔<span class="badge" id="notifBadge" style="display:{{ 'grid' if notif_count else 'none' }}">{{ notif_count }}</span></button>
+        <div class="panel" id="panelNotif">
+          <div style="display:flex;align-items:center;margin-bottom:8px"><b>🔔 Notificaciones</b><button class="btn btn-sm" style="margin-left:auto" onclick="leerTodas()">Leer todas</button></div>
+          <div id="notifList"></div>
+          <a href="{{ url_for('notificaciones') }}" class="btn btn-pink btn-sm" style="width:100%;justify-content:center;margin-top:8px">Ver todas ✨</a>
+        </div>
+      </div>
+      <div class="rel">
+        <div class="avatar-mini" data-panel="panelUser" style="border-color:{{ user.color }};box-shadow:0 0 18px {{ user.color }}" title="{{ user.nombre }}">
+          {% if user.foto %}<img src="{{ url_for('static', filename=user.foto) }}" alt="Foto de perfil">{% else %}{{ user.avatar }}{% endif %}
+        </div>
+        <div class="panel menu" id="panelUser">
+          <div style="padding:8px 12px 12px"><b>{{ user.nombre }}</b><div class="muted small">{{ user.rol }}</div></div>
+          <a href="{{ url_for('perfil') }}">💖 Mi perfil</a><a href="{{ url_for('tareas') }}">📋 Mis tareas</a><a href="{{ url_for('logout') }}">🚪 Cerrar sesión</a>
+        </div>
+      </div>
+    </header>
+    <main class="content">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+{% else %}{% block public %}{% endblock %}{% endif %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

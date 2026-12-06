@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Ingresar' if modo=='login' else 'Crear cuenta' }} · Civil Works{% endblock %}
+{% block public %}
+<div class="auth"><div class="card">
+  <div style="text-align:center">{% with cls='', uid='l' %}{% include '_logo.html' %}{% endwith %}</div>
+  <h2 style="text-align:center;margin:14px 0 4px">{{ '¡Hola de nuevo! 💖' if modo=='login' else 'Crea tu cuenta ✨' }}</h2>
+  <p class="muted small" style="text-align:center">{{ 'Ingresa a tu galaxia de construcción' if modo=='login' else 'Únete a la plataforma ERP & BIM' }}</p>
+  <form method="post">
+    {% if modo=='registro' %}<label>Nombre completo</label><input name="nombre" required placeholder="Ing. Tu Nombre">{% endif %}
+    <label>Correo</label><input type="email" name="email" required placeholder="correo@ejemplo.com" {{ 'value=admin@civilworks.pe' if modo=='login' }}>
+    <label>Contraseña</label><input type="password" name="password" required placeholder="••••••••" minlength="6">
+    <button class="btn btn-pink" style="width:100%;justify-content:center;margin-top:20px">{{ '🚀 Ingresar' if modo=='login' else '💖 Registrarme' }}</button>
+  </form>
+  <p class="hint">{% if modo=='login' %}¿Sin cuenta? <a href="{{ url_for('registro') }}">Regístrate</a> · Demo: <b>admin@civilworks.pe / admin123</b>{% else %}¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Ingresa</a>{% endif %} · <a href="/">Portada</a></p>
+</div></div>
+{% endblock %}

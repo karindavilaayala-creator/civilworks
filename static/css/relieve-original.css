@@ -1,0 +1,61 @@
+/* CIVIL WORKS · RELIEVE 3D SOBRE EL DISEÑO ORIGINAL.
+   Conserva fondos, imágenes, paleta, tamaños y distribución del sistema12_3.
+   Esta capa solo se aplica en pantalla; no modifica impresión ni datos. */
+@media screen {
+:root{--relieve-luz:rgba(255,231,253,.26);--relieve-borde:rgba(239,172,249,.3);--relieve-sombra:rgba(6,0,19,.45)}
+/* Marco y piezas laterales: se mantiene el fondo original. */
+.sidebar{box-shadow:inset 2px 0 rgba(255,225,251,.09),inset -3px 0 6px rgba(9,1,27,.7),7px 0 0 rgba(7,0,21,.22),14px 0 36px rgba(4,0,16,.3);border-right-color:rgba(255,126,226,.55)}
+.sidebar .brand{box-shadow:inset 0 1px var(--relieve-luz),inset 0 -2px rgba(8,0,25,.4),0 4px 0 rgba(13,1,33,.85),0 7px 0 rgba(217,122,249,.1),0 11px 20px rgba(7,0,22,.25);border-color:rgba(255,170,238,.4)}
+.sidebar .brand .logo-svg{filter:drop-shadow(0 3px 1px rgba(9,0,26,.4)) drop-shadow(0 0 8px rgba(255,145,228,.15))}
+.sidebar .brand .logo-text{text-shadow:0 2px 0 rgba(17,2,39,.65),0 5px 12px rgba(6,0,17,.2)}
+.sidebar-brand-note{box-shadow:inset 0 2px 5px rgba(4,0,18,.32),0 1px rgba(255,232,255,.13);border-color:rgba(176,227,255,.25)}
+.sidebar-user-card{box-shadow:inset 0 1px var(--relieve-luz),inset 0 -2px rgba(13,0,34,.45),0 4px 0 rgba(17,2,39,.85),0 9px 17px rgba(6,0,22,.28);border-color:rgba(255,171,234,.46)}
+.sidebar-user-avatar{box-shadow:0 0 0 3px rgba(16,2,38,.65),0 0 0 4px rgba(255,194,244,.18),0 5px 9px rgba(5,0,18,.4)}
+.sidebar-nav-label{border-radius:9px;padding:9px 12px;margin:0 2px 10px;border:1px solid rgba(222,173,244,.18);background:rgba(7,0,23,.18);box-shadow:inset 0 2px 4px rgba(5,0,18,.3),0 1px rgba(255,225,255,.12);color:#d9b8ed;text-shadow:0 1px 1px rgba(7,0,20,.6)}
+.sidebar .nav>a,.sidebar .nav details>summary{border-color:rgba(225,167,245,.22);box-shadow:inset 0 1px rgba(255,229,254,.16),inset 0 -1px rgba(3,0,16,.55),0 3px 0 rgba(9,0,25,.64),0 6px 10px rgba(6,0,19,.15);margin-bottom:8px;text-shadow:0 1px 1px rgba(5,0,19,.5);transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
+.sidebar .nav .ico{box-shadow:inset 0 1px rgba(255,236,255,.2),0 2px 0 rgba(15,1,35,.7),0 4px 7px rgba(5,0,20,.2);border:1px solid rgba(255,196,246,.16)}
+.sidebar .nav>a:hover,.sidebar .nav details>summary:hover{transform:translateY(-2px);border-color:rgba(255,172,234,.5);box-shadow:inset 0 1px rgba(255,235,255,.28),0 5px 0 rgba(17,2,39,.8),0 9px 17px rgba(11,0,27,.25)}
+.sidebar .nav>a.active{box-shadow:inset 3px 0 #ffabe9,inset 0 1px rgba(255,235,255,.35),inset 0 -1px rgba(33,0,55,.45),0 4px 0 rgba(52,7,69,.85),0 7px 0 rgba(255,154,232,.1),0 11px 21px rgba(9,0,26,.3);border-color:rgba(255,168,231,.7)}
+.sidebar .nav>a:active,.sidebar .nav details>summary:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(7,0,25,.3),0 1px 0 rgba(10,0,25,.6)}
+.sidebar .nav .sub{border-left:1px solid rgba(215,145,241,.27)}
+.sidebar .nav .sub a{border-color:rgba(228,171,245,.14);box-shadow:inset 0 1px rgba(255,230,254,.07),0 2px 0 rgba(8,0,24,.4)}
+.sidebar .nav .sub a b{box-shadow:inset 0 1px rgba(255,234,255,.16),0 2px 2px rgba(9,0,24,.2)}
+.sidebar .nav .sub a.active{box-shadow:inset 2px 0 var(--pink2),inset 0 1px rgba(255,236,255,.2),0 3px 0 rgba(31,2,48,.75)}
+.sidebar-motto{box-shadow:inset 0 1px rgba(255,227,254,.2),inset 0 -1px rgba(8,0,24,.45),0 4px 0 rgba(12,1,31,.75),0 9px 17px rgba(5,0,19,.24)}
+/* Cabecera, tarjetas y paneles: se conserva su color y su arte original. */
+.topbar{box-shadow:inset 0 1px rgba(255,232,255,.1),inset 0 -2px rgba(7,0,25,.4),0 3px 0 rgba(8,0,25,.38),0 8px 20px rgba(6,0,22,.16);border-bottom-color:rgba(255,160,232,.4)}
+.topbar h1{text-shadow:0 2px 0 rgba(16,1,34,.25)}
+.card,.ultra-panel,.ultra-weather,.ultra-quick,.ultra-kpi,.ultra-hero,.ultra-section.module-section,.profile-summary,.profile-banner{box-shadow:inset 0 1px rgba(255,230,254,.2),inset 0 -2px rgba(8,0,28,.35),0 4px 0 rgba(15,1,34,.75),0 7px 0 rgba(205,141,238,.06),0 13px 25px rgba(7,0,22,.22)}
+.card.hover:hover,.ultra-module-card:hover{box-shadow:inset 0 1px rgba(255,234,255,.3),0 6px 0 rgba(19,2,41,.9),0 15px 28px rgba(5,0,24,.32)}
+.ultra-module-card,.quick-links a,.panel-icon,.kpi-art,.mod-card .mi,.profile-stat,.heading-icon{box-shadow:inset 0 1px rgba(255,233,255,.22),inset 0 -1px rgba(8,0,25,.3),0 3px 0 rgba(14,1,35,.65),0 7px 13px rgba(7,0,21,.17)}
+.hero-live-card{box-shadow:inset 0 1px rgba(255,237,255,.22),0 3px 0 rgba(16,2,38,.7),0 8px 14px rgba(7,0,23,.22)}
+/* Botones volumétricos sin reemplazar las variantes de color originales. */
+.btn{box-shadow:inset 0 1px rgba(255,235,255,.28),inset 0 -1px rgba(12,0,30,.35),0 3px 0 rgba(18,1,40,.85),0 7px 13px rgba(8,0,24,.22);text-shadow:0 1px 1px rgba(12,0,28,.26)}
+.btn-pink{box-shadow:inset 0 1px rgba(255,238,255,.35),inset 0 -2px rgba(84,11,107,.32),0 3px 0 #68175e,0 7px 16px rgba(193,55,178,.22)}
+.btn-cyan{box-shadow:inset 0 1px rgba(234,255,255,.5),inset 0 -2px rgba(24,95,130,.3),0 3px 0 #256c89,0 7px 14px rgba(22,139,173,.2);text-shadow:none}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px rgba(255,240,255,.38),0 5px 0 rgba(39,3,59,.9),0 11px 19px rgba(9,0,26,.27)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(27,0,44,.22),0 1px 0 rgba(30,1,49,.7)}
+/* Barras y pestañas hundidas/elevadas. */
+.toolbar,.tabs{border:1px solid rgba(231,165,246,.2);border-radius:15px;padding:10px;box-shadow:inset 0 1px rgba(255,231,255,.13),0 3px 0 rgba(13,1,34,.55),0 8px 15px rgba(8,0,24,.12)}
+.tab{box-shadow:inset 0 1px rgba(255,228,253,.22),0 3px 0 rgba(16,1,37,.75),0 5px 9px rgba(5,0,21,.12);text-shadow:0 1px 1px rgba(9,0,24,.3)}
+.tab.on{box-shadow:inset 0 1px rgba(255,236,255,.4),inset 0 -1px rgba(68,6,91,.35),0 3px 0 #67185f,0 7px 14px rgba(65,4,92,.22)}
+.tab:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(22,1,42,.8)}
+.bar,.works-bar{height:12px;border:1px solid rgba(244,189,252,.24);box-shadow:inset 0 2px 4px rgba(4,0,18,.45),0 1px rgba(255,228,255,.16)}
+.bar i,.works-bar i{box-shadow:inset 0 1px rgba(255,241,255,.65),inset 0 -2px rgba(92,13,123,.25),2px 0 8px rgba(255,164,240,.32)}
+.progress-ring{box-shadow:inset 0 1px rgba(255,244,255,.28),0 3px 0 rgba(18,1,42,.8),0 8px 16px rgba(7,0,25,.22)}
+.progress-ring>div{box-shadow:inset 0 2px 5px rgba(6,0,25,.3)}
+/* Campos y tablas, manteniendo tamaños y colores. */
+input,select,textarea{box-shadow:inset 0 2px 4px rgba(3,0,18,.3),0 1px rgba(255,221,255,.1)}
+input:focus,select:focus,textarea:focus{box-shadow:inset 0 2px 4px rgba(4,0,18,.22),0 0 0 3px rgba(255,150,226,.17),0 0 16px rgba(224,111,248,.2)}
+.module-search{box-shadow:inset 0 2px 4px rgba(5,0,21,.28),0 1px rgba(255,226,255,.14)}.module-search input{box-shadow:none}
+.tablewrap{box-shadow:inset 0 2px 4px rgba(6,0,23,.2),0 2px 0 rgba(15,1,36,.6)}
+th{box-shadow:inset 0 1px rgba(255,228,255,.17),inset 0 -2px rgba(20,0,42,.25)}
+.panel,.modal,.toast{box-shadow:inset 0 1px rgba(255,227,255,.24),0 4px 0 rgba(20,2,42,.9),0 18px 42px rgba(6,0,20,.35)}
+.board .col{box-shadow:inset 0 1px rgba(255,231,255,.15),0 4px 0 rgba(14,0,34,.7),0 10px 18px rgba(6,0,21,.2)}
+.board .col h3{box-shadow:inset 0 1px rgba(255,233,255,.17),inset 0 -2px rgba(5,0,23,.3),0 3px 6px rgba(6,0,24,.13)}
+.task,.calendar-day,.mini-day.today,.mini-day.selected,.calendar-day.today,.avatar-picker button,.mini-calendar-toolbar button{box-shadow:inset 0 1px rgba(255,235,255,.2),0 2px 0 rgba(20,2,42,.7),0 5px 8px rgba(6,0,22,.16)}
+.calendar-toolbar,.mini-calendar-toolbar,.profile-card-heading{box-shadow:inset 0 1px rgba(255,231,255,.15),inset 0 -1px rgba(13,1,36,.3),0 2px 0 rgba(16,1,38,.55)}
+:focus-visible{outline:2px solid #ffc8f0;outline-offset:3px}
+@media(max-width:650px){.toolbar,.tabs{padding:8px;gap:8px}.sidebar .nav>a:hover,.sidebar .nav details>summary:hover{transform:none}.btn:hover{transform:none}.bar,.works-bar{height:12px}}
+@media(prefers-reduced-motion:reduce){.btn,.tab,.sidebar .nav a,.sidebar .nav summary{transition:none!important}}
+}

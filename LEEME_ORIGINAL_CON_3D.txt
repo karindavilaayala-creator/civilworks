@@ -1,0 +1,37 @@
+CIVIL WORKS — SEGUNDO ZIP ORIGINAL CON RELIEVE 3D
+================================================
+
+BASE UTILIZADA
+Se utilizó el segundo ZIP adjunto: sistema12_3.zip.
+No se utilizó la versión luminosa como base.
+
+QUÉ SE CONSERVA
+Todos los archivos originales, las dos bases de datos, imágenes, fondos,
+textos, módulos, funciones, JavaScript y estilos originales.
+Se conserva la paleta rosada/violeta, el fondo de galaxia y la imagen
+principal original. No se sustituyó la portada ni el listado de módulos.
+
+QUÉ SE AÑADIÓ
+Una capa visual de relieve 3D en barras, botones, pestañas, tarjetas,
+menú lateral, indicadores, campos, tablas y paneles.
+Archivo nuevo: static/css/relieve-original.css.
+La única modificación en un archivo original es la referencia a esta
+hoja de estilos en templates/base.html.
+La nueva capa se aplica solo en pantalla; no modifica la impresión.
+
+INICIO
+1. Descomprime el ZIP completo en una carpeta nueva.
+2. Abre la carpeta civilworks.
+3. Ejecuta INICIAR_CIVIL_WORKS.bat en Windows.
+4. Abre http://127.0.0.1:5000 en tu navegador.
+5. Si no ves el relieve, recarga con Ctrl + F5.
+El iniciador requiere Python 3.10 o superior y conexión para instalar
+las dependencias si aún no están instaladas.
+
+COMPROBACIONES
+Los archivos originales se compararon con el ZIP de origen.
+Se probaron 28 páginas autenticadas y los 20 enlaces de módulos.
+Se comprobaron vistas de inicio, módulos, registros y tareas en escritorio,
+y el inicio en móvil, sin desbordamiento horizontal.
+No se realizaron pruebas de impresión física ni una auditoría de seguridad.
+Haz una copia de tus datos antes de sustituir una instalación existente.

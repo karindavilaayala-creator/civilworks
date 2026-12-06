@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Calendario de actividades · Civil Works{% endblock %}
+{% block pagetitle %}🗓️ Calendario de actividades{% endblock %}
+{% block content %}
+<section class="calendar-hero card">
+  <div><span class="eyebrow">PLANIFICACIÓN Y CONTROL DE OBRA</span><h2>Tu tiempo, perfectamente coordinado ✨</h2><p class="muted">Visualiza fechas límite de tus tareas y organiza el avance de cada frente de trabajo.</p></div>
+  <a class="btn btn-pink" href="{{ url_for('tareas') }}">＋ Crear actividad</a>
+</section>
+<div class="calendar-layout">
+  <section class="card calendar-main">
+    <div class="calendar-toolbar"><button class="btn btn-icon" id="prevMonth">‹</button><div><span class="eyebrow">AGENDA MENSUAL</span><h2 id="monthTitle"></h2></div><button class="btn btn-icon" id="nextMonth">›</button><button class="btn btn-sm" id="todayBtn">Hoy</button></div>
+    <div class="calendar-weekdays">{% for d in ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'] %}<span>{{ d }}</span>{% endfor %}</div>
+    <div class="calendar-days" id="calendarDays"></div>
+  </section>
+  <aside class="card calendar-agenda"><span class="eyebrow">SEGUIMIENTO</span><h3>Actividades programadas</h3><div id="selectedDate" class="selected-date"></div><div id="dayEvents"></div><div class="agenda-tip">💡 Consejo: asigna fechas límite a tus tareas para que aparezcan automáticamente en este calendario.</div></aside>
+</div>
+<script id="calendarData" type="application/json">{{ eventos|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script>
+(()=>{const events=JSON.parse(document.getElementById('calendarData').textContent);let cursor=new Date();cursor.setDate(1);let selected=new Date();const names=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const days=document.getElementById('calendarDays');function draw(){document.getElementById('monthTitle').textContent=names[cursor.getMonth()]+' '+cursor.getFullYear();days.innerHTML='';let start=new Date(cursor);start.setDate(1);let offset=(start.getDay()+6)%7;let total=new Date(cursor.getFullYear(),cursor.getMonth()+1,0).getDate();for(let i=0;i<offset;i++){let blank=document.createElement('div');blank.className='calendar-day empty-day';days.append(blank)}for(let n=1;n<=total;n++){let d=new Date(cursor.getFullYear(),cursor.getMonth(),n),key=iso(d),cell=document.createElement('button');cell.className='calendar-day'+(key===iso(selected)?' selected':'')+(key===iso(new Date())?' today':'');cell.innerHTML=`<span>${n}</span>`;let count=events.filter(e=>e.fecha_limite===key).length;if(count)cell.innerHTML+=`<i class="event-dot">${count>1?count:'•'}</i>`;cell.onclick=()=>{selected=d;draw();showEvents()};days.append(cell)}}function showEvents(){let key=iso(selected);document.getElementById('selectedDate').textContent=selected.toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let list=events.filter(e=>e.fecha_limite===key);document.getElementById('dayEvents').innerHTML=list.length?list.map(e=>`<article class="agenda-event"><span>${e.emoji||'🏗️'}</span><div><b>${escapeHtml(e.titulo)}</b><small>${e.prioridad} · ${e.estado}</small></div></article>`).join(''):'<p class="muted small empty-agenda">No hay actividades con fecha límite este día.</p>'}function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}document.getElementById('prevMonth').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);draw()};document.getElementById('nextMonth').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);draw()};document.getElementById('todayBtn').onclick=()=>{cursor=new Date();cursor.setDate(1);selected=new Date();draw();showEvents()};draw();showEvents()})();
+</script>{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "app.html" %}
+{% block title %}QR & Validación{% endblock %}
+{% block content %}
+<div class="page-head" style="--mc:#a8f0ff">
+  <div><h1 class="page-title"><span class="em">🔳</span>QR &amp; Validación criptográfica</h1>
+  <p>Módulo 19 · Cada QR contiene una firma <b>HMAC-SHA256</b> del registro. Si alguien cambia el código o la firma, la validación falla.</p></div>
+</div>
+<div class="grid g2">
+  <div class="card">
+    <form method="get" class="row">
+      <div><label>Módulo</label><select name="n" onchange="this.form.rid.value='';this.form.submit()">{% for x in MODULOS %}<option value="{{ x.n }}" {{ 'selected' if x.n == n }}>{{ x.emoji }} M{{ x.n }} · {{ x.nombre[:34] }}</option>{% endfor %}</select></div>
+      <div><label>Registro</label><select name="rid" onchange="this.form.submit()">{% for r in regs %}<option value="{{ r.id }}" {{ 'selected' if sel and r.id == sel.id }}>{{ r.codigo }} · {{ r.descripcion[:30] }}</option>{% endfor %}</select></div>
+    </form>
+    {% if sel %}
+    <div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem">
+      <div class="qr-box"><img src="{{ url_for('qr_svg', n=n, rid=sel.id) }}" alt="QR" style="width:100%"></div>
+      <div style="flex:1;min-width:220px">
+        <h3>{{ sel.codigo }}</h3><p class="muted">{{ sel.descripcion }}</p>
+        <label>Firma HMAC-SHA256 (16 hex)</label><p class="hash" style="font-size:1rem">{{ firma }}</p>
+        <label>URL de validación</label><p class="hash">{{ url }}</p>
+        <div class="actions" style="margin-top:1rem"><a class="btn small" href="{{ url }}" target="_blank">✔️ Validar</a><a class="btn ghost small" href="{{ url_for('qr_svg', n=n, rid=sel.id) }}" download="qr_{{ sel.codigo }}.svg">⬇️ SVG</a></div>
+      </div>
+    </div>{% endif %}
+  </div>
+  <div class="card"><h3>📄 Validar un reporte PDF</h3>
+    <p class="muted">Pega el hash SHA-256 que aparece al pie del reporte (o escanea su QR).</p>
+    <form method="post" action="{{ url_for('verificar_form') }}"><label>hash_sha256</label><input type="text" name="hash" required pattern="[0-9a-fA-F]{64}" placeholder="64 caracteres hexadecimales"><button class="btn" style="margin-top:1rem">🔍 Verificar</button></form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Voucher {{ r.codigo }}</title>
+<style>
+@page{size:80mm auto;margin:2mm}
+body{font-family:'Courier New',monospace;font-size:12px;color:#000;background:#d9d2e3;margin:0;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ticket{width:80mm;background:#fff;padding:5mm 4mm;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.c{text-align:center}.b{font-weight:bold}.big{font-size:16px;font-weight:bold;letter-spacing:1px}
+hr{border:0;border-top:1px dashed #000;margin:7px 0}
+.r{display:flex;justify-content:space-between;gap:8px}
+.h{word-break:break-all;font-size:9px}
+.qr{display:block;margin:6px auto;width:34mm;height:34mm;shape-rendering:crispEdges}
+.bar{display:flex;gap:8px}.bar a,.bar button{font:600 13px sans-serif;padding:9px 16px;border-radius:10px;border:0;background:#ff4fa3;color:#fff;cursor:pointer;text-decoration:none}
+@media print{body{background:#fff;padding:0}.ticket{box-shadow:none;width:auto}.bar{display:none}}
+</style></head><body>
+<div class="bar"><button onclick="window.print()">🖨️ Imprimir ticket</button><a href="{{ url_for('escpos', n=m.n, rid=r.id) }}" style="background:#2ab8e6">⬇️ Bytes ESC/POS</a><a href="{{ url_for('modulo', n=m.n) }}" style="background:#6b4a85">← Volver</a></div>
+<div class="ticket">
+  <div class="c big">CIVILWORKS ERP</div><div class="c">Sistema 12 · Ingeniería Civil</div><hr>
+  <div class="c b">{{ m.emoji }} MÓDULO {{ m.n }}</div><div class="c">{{ m.nombre }}</div><hr>
+  <div class="r"><span>Código:</span><b>{{ r.codigo }}</b></div>
+  <div class="r"><span>Estado:</span><b>{{ r.estatus }}</b></div>
+  <div class="r"><span>Fecha:</span><span>{{ r.created_at }}</span></div>
+  <hr><div class="b">Detalle:</div><div>{{ r.descripcion }}</div><hr>
+  <div class="c b">SELLO SHA-256</div><div class="h c">{{ sha }}</div>
+  <svg class="qr" viewBox="0 0 {{ qr|length + 2 }} {{ qr|length + 2 }}"><rect width="100%" height="100%" fill="#fff"/>
+    {% for row in qr %}{% set y = loop.index0 %}{% for on in row %}{% if on %}<rect x="{{ loop.index0 + 1 }}" y="{{ y + 1 }}" width="1.02" height="1.02"/>{% endif %}{% endfor %}{% endfor %}</svg>
+  <div class="c">Escanee para validar</div><hr><div class="c">¡Gracias! 💖</div>
+</div></body></html>

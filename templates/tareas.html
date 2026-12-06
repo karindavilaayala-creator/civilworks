@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block title %}Tareas & Backlog · Civil Works{% endblock %}
+{% block pagetitle %}📋 Tareas &amp; Backlog{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <button class="btn btn-pink" id="btnNueva">✨ Nueva tarea</button>
+  <span class="muted small">Filtrar:</span>
+  <button class="btn btn-sm fil on" data-f="all">🌈 Todas</button>
+  <button class="btn btn-sm fil" data-f="alta">🔴 Alta</button>
+  <button class="btn btn-sm fil" data-f="media">🟡 Media</button>
+  <button class="btn btn-sm fil" data-f="baja">🟢 Baja</button>
+  <span class="muted small" style="margin-left:auto">Arrastra las tarjetas entre columnas 👆</span>
+</div>
+<div class="board" id="board">
+  <div class="col" data-estado="backlog"><h3>📥 Backlog <span class="cnt">0</span></h3><div class="list"></div></div>
+  <div class="col" data-estado="todo"><h3>📝 Por hacer <span class="cnt">0</span></h3><div class="list"></div></div>
+  <div class="col" data-estado="doing"><h3>🚧 En progreso <span class="cnt">0</span></h3><div class="list"></div></div>
+  <div class="col" data-estado="done"><h3>✅ Hecho <span class="cnt">0</span></h3><div class="list"></div></div>
+</div>
+
+<div class="modal-bg" id="mTarea"><div class="modal"><h2 id="tTitle">✨ Nueva tarea</h2>
+  <form id="fTarea">
+    <label>Título</label><input id="tTitulo" required maxlength="120" placeholder="Ej: Vaciado de losa nivel 4">
+    <label>Descripción</label><textarea id="tDesc" rows="2" maxlength="400"></textarea>
+    <label>Prioridad</label>
+    <div class="prio-pick">
+      <label class="alta"><input type="radio" name="prio" value="alta"><span>🔴 Alta</span></label>
+      <label class="media"><input type="radio" name="prio" value="media" checked><span>🟡 Media</span></label>
+      <label class="baja"><input type="radio" name="prio" value="baja"><span>🟢 Baja</span></label>
+    </div>
+    <label>Emoji</label><div class="emoji-grid" id="emojiGrid"></div>
+    <label>Color de la tarea</label>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="swatches" id="swatches"></div><input type="color" id="tColor" value="#ff4fa3" style="width:60px"></div>
+    <div class="row"><div><label>Columna</label><select id="tEstado"><option value="backlog">📥 Backlog</option><option value="todo">📝 Por hacer</option><option value="doing">🚧 En progreso</option><option value="done">✅ Hecho</option></select></div>
+    <div><label>Fecha límite</label><input type="date" id="tFecha"></div></div>
+    <div style="display:flex;gap:10px;margin-top:20px"><button class="btn btn-pink">💖 Guardar</button><button type="button" class="btn" data-close>Cancelar</button></div>
+  </form></div></div>
+{% endblock %}
+{% block scripts %}<script>
+let TAREAS = {{ tareas|tojson }};
+let editId = null, filtro = 'all';
+const EMOJIS = ['🏗️','🧱','⛑️','📐','🌉','🚧','🔧','📋','💡','🧮','🚜','📅','💰','🔥','✅','🛠️','📦','🧪','🏢','🌟'];
+const COLORS = ['#ff4fa3','#ff4d6d','#ffb703','#3ddc97','#5ee7ff','#c084fc','#7aa2ff','#ffc857'];
+const $ = id => document.getElementById(id);
+let emojiSel = EMOJIS[0];
+
+$('emojiGrid').innerHTML = EMOJIS.map(e => `<button type="button" data-e="${e}">${e}</button>`).join('');
+$('swatches').innerHTML = COLORS.map(c => `<button type="button" data-c="${c}" style="--s:${c};background:${c}"></button>`).join('');
+function marcar() {
+  document.querySelectorAll('#emojiGrid button').forEach(b => b.classList.toggle('on', b.dataset.e === emojiSel));
+  document.querySelectorAll('#swatches button').forEach(b => b.classList.toggle('on', b.dataset.c.toLowerCase() === $('tColor').value.toLowerCase()));
+}
+$('emojiGrid').onclick = e => { const b = e.target.closest('button'); if (b) { emojiSel = b.dataset.e; marcar(); } };
+$('swatches').onclick = e => { const b = e.target.closest('button'); if (b) { $('tColor').value = b.dataset.c; marcar(); } };
+$('tColor').oninput = marcar;
+
+function render() {
+  document.querySelectorAll('.col').forEach(col => {
+    const est = col.dataset.estado, list = col.querySelector('.list'); list.innerHTML = '';
+    const items = TAREAS.filter(t => t.estado === est && (filtro === 'all' || t.prioridad === filtro));
+    col.querySelector('.cnt').textContent = items.length;
+    items.forEach(t => {
+      const d = document.createElement('div'); d.className = 'task'; d.draggable = true; d.dataset.id = t.id; d.style.setProperty('--tc', t.color);
+      const lbl = { alta: '🔴 Alta', media: '🟡 Media', baja: '🟢 Baja' }[t.prioridad];
+      d.innerHTML = `<div class="t-top"><span class="te"></span><b></b></div><p></p><div class="t-foot"><span class="prio ${t.prioridad}">${lbl}</span><span class="muted small fecha"></span><span style="margin-left:auto;display:flex;gap:5px"><button class="btn btn-icon btn-sm" data-act="edit" title="Editar">✏️</button><button class="btn btn-icon btn-sm btn-danger" data-act="del" title="Eliminar">🗑️</button></span></div>`;
+      d.querySelector('.te').textContent = t.emoji; d.querySelector('b').textContent = t.titulo;
+      d.querySelector('p').textContent = t.descripcion || ''; if (!t.descripcion) d.querySelector('p').remove();
+      d.querySelector('.fecha').textContent = t.fecha_limite ? '📅 ' + t.fecha_limite : '';
+      d.ondragstart = e => { d.classList.add('dragging'); e.dataTransfer.setData('text/plain', t.id); };
+      d.ondragend = () => d.classList.remove('dragging');
+      d.querySelector('[data-act=edit]').onclick = () => abrir(t);
+      d.querySelector('[data-act=del]').onclick = () => borrar(t);
+      list.appendChild(d);
+    });
+    if (!items.length) list.innerHTML = '<div class="empty small">Sin tareas 🌙</div>';
+  });
+}
+document.querySelectorAll('.col').forEach(col => {
+  col.ondragover = e => { e.preventDefault(); col.classList.add('over'); };
+  col.ondragleave = () => col.classList.remove('over');
+  col.ondrop = async e => {
+    e.preventDefault(); col.classList.remove('over');
+    const id = +e.dataTransfer.getData('text/plain'), t = TAREAS.find(x => x.id === id);
+    if (!t || t.estado === col.dataset.estado) return;
+    const r = await api('PUT', '/api/tareas/' + id, { estado: col.dataset.estado });
+    if (r) { Object.assign(t, r); render(); toast(r.estado === 'done' ? '🎉 ¡Tarea completada!' : 'Tarea movida ✨', 'ok'); }
+  };
+});
+async function api(method, url, body) {
+  const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { toast(j.error || 'Error', 'error'); return null; }
+  return j;
+}
+function abrir(t) {
+  editId = t ? t.id : null; $('tTitle').textContent = t ? '✏️ Editar tarea' : '✨ Nueva tarea';
+  $('tTitulo').value = t?.titulo || ''; $('tDesc').value = t?.descripcion || '';
+  document.querySelector(`input[name=prio][value=${t?.prioridad || 'media'}]`).checked = true;
+  emojiSel = t?.emoji || EMOJIS[0]; $('tColor').value = t?.color || '#ff4fa3';
+  $('tEstado').value = t?.estado || 'backlog'; $('tFecha').value = t?.fecha_limite || ''; marcar(); openModal('mTarea');
+}
+async function borrar(t) { if (!confirm('¿Eliminar "' + t.titulo + '"?')) return; if (await api('DELETE', '/api/tareas/' + t.id)) { TAREAS = TAREAS.filter(x => x.id !== t.id); render(); toast('Tarea eliminada 🗑️', 'ok'); } }
+$('btnNueva').onclick = () => abrir(null);
+$('fTarea').onsubmit = async e => {
+  e.preventDefault();
+  const body = { titulo: $('tTitulo').value, descripcion: $('tDesc').value, prioridad: document.querySelector('input[name=prio]:checked').value,
+    emoji: emojiSel, color: $('tColor').value, estado: $('tEstado').value, fecha_limite: $('tFecha').value };
+  const r = editId ? await api('PUT', '/api/tareas/' + editId, body) : await api('POST', '/api/tareas', body);
+  if (r) { TAREAS = editId ? TAREAS.map(x => x.id === editId ? r : x) : [r, ...TAREAS]; closeModal('mTarea'); render(); toast(editId ? 'Tarea actualizada ✏️' : 'Tarea creada 💖', 'ok'); }
+};
+document.querySelectorAll('.fil').forEach(b => b.onclick = () => { document.querySelectorAll('.fil').forEach(x => x.classList.remove('on')); b.classList.add('on'); filtro = b.dataset.f; render(); });
+render();
+</script>{% endblock %}

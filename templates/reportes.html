@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Reportes PDF · Civil Works{% endblock %}
+{% block pagetitle %}📄 Los 10 reportes PDF{% endblock %}
+{% block content %}
+<p class="muted" style="margin-bottom:16px">Cada PDF se genera con datos reales de la base de datos, queda registrado en <code class="tbl">tbl_12_m17_pdf_log</code> con su huella SHA-256 y trae un QR de validación.</p>
+<div class="grid g3">
+{% for n,(nombre,desc) in REPORTES.items() %}
+<div class="card hover rep-card" style="animation:pageIn .6s {{ n*0.04 }}s both var(--ease)">
+  <div class="rep-n">{{ '%02d'|format(n) }}</div><h3>{{ nombre }}</h3><p class="muted small">{{ desc }}</p>
+  <div><code class="tbl">tbl_12_m{{ n }}_base</code> <code class="tbl">rel_12_m{{ n }}_entidad</code></div>
+  <div style="display:flex;gap:8px;margin-top:auto"><a class="btn btn-pink btn-sm" target="_blank" href="{{ url_for('reporte', n=n) }}">👁️ Ver PDF</a><a class="btn btn-sm" href="{{ url_for('reporte', n=n, dl=1) }}">⬇️ Descargar</a></div>
+</div>{% endfor %}
+</div>
+<h3 class="section-title">🔐 Historial de emisiones (log SHA-256)</h3>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>Reporte</th><th>Emitido por</th><th>Fecha</th><th>Hash SHA-256</th><th></th></tr></thead><tbody>
+{% for l in log %}<tr><td>{{ l.id }}</td><td>{{ l.reporte }}</td><td>{{ l.nombre }}</td><td class="small">{{ l.created_at }}</td><td class="hash">{{ l.hash_sha256[:24] }}…</td><td><a class="btn btn-sm" target="_blank" href="{{ url_for('verificar', hash=l.hash_sha256) }}">✔️ Validar</a></td></tr>
+{% else %}<tr><td colspan="6" class="empty">Aún no hay emisiones</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

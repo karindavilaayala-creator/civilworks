@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Módulo {{ m.n }} · {{ m.nombre }}{% endblock %}
+{% block pagetitle %}{{ m.emoji }} Módulo {{ m.n }}{% endblock %}
+{% block content %}
+<div class="print-title"><h2>Civil Works ERP &amp; BIM · Módulo {{ m.n }}: {{ m.nombre }}</h2></div>
+<div class="card" style="--c:{{ m.color }}">
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <div class="mod-card"><div class="mi" style="margin:0;--c:{{ m.color }}">{{ m.emoji }}</div></div>
+    <div style="flex:1;min-width:220px"><h2>{{ m.nombre }}</h2>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><code class="tbl">tbl_12_m{{ m.n }}_base</code><code class="tbl">tbl_12_m{{ m.n }}_config</code><code class="tbl">rel_12_m{{ m.n }}_entidad</code></div></div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-pink" id="btnNuevo">➕ Nuevo</button>
+      <button class="btn" onclick="window.print()">🖨️ Imprimir</button>
+      <a class="btn" href="{{ url_for('modulo_csv', n=m.n) }}">⬇️ CSV</a>
+    </div>
+  </div>
+</div>
+<div class="tabs">
+  <span class="tab {{ 'on' if tab=='registros' }}" data-tab="pane-registros">🗂️ Registros ({{ registros|length }})</span>
+  <span class="tab {{ 'on' if tab=='config' }}" data-tab="pane-config">⚙️ Configuración ({{ configs|length }})</span>
+  <span class="tab {{ 'on' if tab=='rel' }}" data-tab="pane-rel">🤝 Asignaciones ({{ rels|length }})</span>
+</div>
+
+<div class="tabpane {{ 'on' if tab=='registros' }}" id="pane-registros">
+  <form class="toolbar no-print" method="get"><input class="searchbox" name="q" value="{{ q }}" placeholder="🔍 Buscar código o descripción..."><button class="btn">Buscar</button>{% if q %}<a class="btn" href="{{ url_for('modulo', n=m.n) }}">Limpiar</a>{% endif %}</form>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ID</th><th>Código</th><th>Descripción</th><th>Estatus</th><th>Creado</th><th class="no-print">Acciones</th></tr></thead><tbody>
+    {% for r in registros %}<tr>
+      <td>{{ r.id }}</td><td><b>{{ r.codigo }}</b></td><td>{{ r.descripcion }}</td>
+      <td><span class="chip" style="--c:{{ r.estatus_color }}"><i></i>{{ r.estatus }}</span></td><td class="muted small">{{ r.created_at }}</td>
+      <td class="no-print"><div style="display:flex;gap:6px">
+        <button class="btn btn-icon btn-sm" title="Editar" data-edit data-id="{{ r.id }}" data-codigo="{{ r.codigo }}" data-desc="{{ r.descripcion }}" data-est="{{ r.estatus_id }}">✏️</button>
+        <a class="btn btn-icon btn-sm" title="Voucher térmico" href="{{ url_for('voucher', n=m.n, rid=r.id) }}" target="_blank">🖨️</a>
+        <form method="post" action="{{ url_for('base_eliminar', n=m.n, rid=r.id) }}" onsubmit="return confirm('¿Eliminar {{ r.codigo }}?')"><button class="btn btn-icon btn-sm btn-danger" title="Eliminar">🗑️</button></form>
+      </div></td></tr>
+    {% else %}<tr><td colspan="6" class="empty">Sin registros 🌙 — crea el primero con ➕ Nuevo</td></tr>{% endfor %}
+    </tbody></table></div>
+</div>
+
+<div class="tabpane {{ 'on' if tab=='config' }}" id="pane-config">
+  <div class="tablewrap"><table><thead><tr><th>ID</th><th>Parámetro</th><th>Valor</th><th>Versión</th><th class="no-print">Acciones</th></tr></thead><tbody>
+  {% for c in configs %}<tr><td>{{ c.id }}</td><td><b>{{ c.parametro }}</b></td>
+    <td><form method="post" action="{{ url_for('config_guardar', n=m.n) }}" class="row"><input type="hidden" name="id" value="{{ c.id }}"><input name="valor" value="{{ c.valor }}"><button class="btn btn-sm no-print">💾</button></form></td>
+    <td><span class="chip" style="--c:#5ee7ff">v{{ c.version }}</span></td>
+    <td class="no-print"><form method="post" action="{{ url_for('config_eliminar', n=m.n, cid=c.id) }}" onsubmit="return confirm('¿Eliminar parámetro?')"><button class="btn btn-icon btn-sm btn-danger">🗑️</button></form></td></tr>
+  {% else %}<tr><td colspan="5" class="empty">Sin parámetros</td></tr>{% endfor %}</tbody></table></div>
+  <form class="card no-print" style="margin-top:16px" method="post" action="{{ url_for('config_guardar', n=m.n) }}"><h3>➕ Nuevo parámetro</h3>
+    <div class="row"><div><label>Parámetro</label><input name="parametro" required></div><div><label>Valor</label><input name="valor"></div></div><button class="btn btn-pink" style="margin-top:14px">Agregar</button></form>
+</div>
+
+<div class="tabpane {{ 'on' if tab=='rel' }}" id="pane-rel">
+  <div class="tablewrap"><table><thead><tr><th>ID</th><th>Registro</th><th>Usuario</th><th>Fecha asignación</th><th>Estado</th><th class="no-print">Acciones</th></tr></thead><tbody>
+  {% for r in rels %}<tr><td>{{ r.id }}</td><td><b>{{ r.codigo }}</b><div class="muted small">{{ r.descripcion[:42] }}</div></td><td>{{ r.avatar }} {{ r.nombre }}</td><td class="small">{{ r.fecha_asignacion }}</td>
+    <td><span class="chip" style="--c:{{ '#3ddc97' if r.estado=='Activo' else '#ff4d6d' }}"><i></i>{{ r.estado }}</span></td>
+    <td class="no-print"><div style="display:flex;gap:6px"><form method="post" action="{{ url_for('rel_accion', n=m.n, rid=r.id, accion='toggle') }}"><button class="btn btn-icon btn-sm" title="Activar/Desactivar">🔁</button></form>
+    <form method="post" action="{{ url_for('rel_accion', n=m.n, rid=r.id, accion='eliminar') }}" onsubmit="return confirm('¿Quitar asignación?')"><button class="btn btn-icon btn-sm btn-danger">🗑️</button></form></div></td></tr>
+  {% else %}<tr><td colspan="6" class="empty">Sin asignaciones</td></tr>{% endfor %}</tbody></table></div>
+  <form class="card no-print" style="margin-top:16px" method="post" action="{{ url_for('rel_nuevo', n=m.n) }}"><h3>🤝 Nueva asignación</h3>
+    <div class="row"><div><label>Registro</label><select name="base_id">{% for r in registros %}<option value="{{ r.id }}">{{ r.codigo }} · {{ r.descripcion[:30] }}</option>{% endfor %}</select></div>
+    <div><label>Usuario</label><select name="usuario_id">{% for u in usuarios %}<option value="{{ u.id }}">{{ u.nombre }}</option>{% endfor %}</select></div>
+    <div><label>Estado</label><select name="estado"><option>Activo</option><option>Inactivo</option></select></div></div><button class="btn btn-pink" style="margin-top:14px">Asignar</button></form>
+</div>
+
+<div class="modal-bg" id="mBase"><div class="modal"><h2 id="mTitle">➕ Nuevo registro</h2>
+  <form method="post" action="{{ url_for('base_guardar', n=m.n) }}"><input type="hidden" name="id" id="fId">
+    <label>Código (vacío = automático)</label><input name="codigo" id="fCodigo" placeholder="{{ m.prefijo }}-007">
+    <label>Descripción</label><textarea name="descripcion" id="fDesc" rows="3" required></textarea>
+    <label>Estatus</label><select name="estatus_id" id="fEst">{% for e in estatus %}<option value="{{ e.id }}">{{ e.nombre }}</option>{% endfor %}</select>
+    <div style="display:flex;gap:10px;margin-top:20px"><button class="btn btn-pink">💖 Guardar</button><button type="button" class="btn" data-close>Cancelar</button></div></form></div></div>
+{% endblock %}
+{% block scripts %}<script>
+const F=id=>document.getElementById(id);
+F('btnNuevo').onclick=()=>{F('mTitle').textContent='➕ Nuevo registro';['fId','fCodigo','fDesc'].forEach(i=>F(i).value='');F('fEst').value=1;openModal('mBase')};
+document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{F('mTitle').textContent='✏️ Editar registro';F('fId').value=b.dataset.id;F('fCodigo').value=b.dataset.codigo;F('fDesc').value=b.dataset.desc;F('fEst').value=b.dataset.est;openModal('mBase')});
+</script>{% endblock %}

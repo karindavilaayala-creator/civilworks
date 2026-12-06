@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="logo-svg" width="128" height="128" viewBox="0 0 120 120" role="img" aria-label="Logo Civil Works">
+  <defs>
+    <linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb3dc"/><stop offset=".5" stop-color="#ff4fa3"/><stop offset="1" stop-color="#8a4dff"/>
+    </linearGradient>
+    <linearGradient id="hgf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0f8"/><stop offset="1" stop-color="#ff9ad5"/>
+    </linearGradient>
+    <filter id="glf" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#glf)">
+    <polygon points="60,6 108,33 108,87 60,114 12,87 12,33" fill="rgba(40,6,62,.72)" stroke="url(#lgf)" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="60,16 99,38 99,82 60,104 21,82 21,38" fill="none" stroke="rgba(255,179,220,.35)" stroke-width="1" stroke-dasharray="3 4"/>
+    <path d="M34 76 C34 54 46 42 60 42 C74 42 86 54 86 76 Z" fill="url(#hgf)"/>
+    <rect x="55" y="38" width="10" height="24" rx="3" fill="#ff4fa3"/>
+    <rect x="28" y="76" width="64" height="8" rx="4" fill="#ff4fa3"/>
+    <path d="M44 70 C45 58 51 52 56 50" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75"/>
+    <line x1="34" y1="94" x2="86" y2="94" stroke="#ffb3dc" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M34 94v5M42 94v3M50 94v5M58 94v3M66 94v5M74 94v3M82 94v5" stroke="#ffb3dc" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M60 12 L62.4 19.6 L70 22 L62.4 24.4 L60 32 L57.6 24.4 L50 22 L57.6 19.6 Z" fill="#fff"/>
+  </g>
+</svg>

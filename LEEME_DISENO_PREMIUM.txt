@@ -1,0 +1,69 @@
+CIVIL WORKS — DISEÑO AURORA PREMIUM
+=================================
+
+NOVEDADES
+- Fondo azul noche con luces suaves en violeta, rosa y turquesa.
+- Barra lateral y barra superior renovadas, con estados activos más claros.
+- Barras de avance con degradados y bordes redondeados.
+- Nuevo centro de los 20 módulos: cabecera de bienvenida, tarjetas por área,
+  conteos reales de registros y accesos directos.
+- Estilo común para tarjetas, formularios, pestañas, tablas y ventanas.
+- Portada e ingreso con textos más claros y una presentación más elegante.
+- Adaptación a móvil, foco visible para teclado y respeto al ajuste de
+  movimiento reducido del dispositivo.
+
+CÓMO INICIAR
+1. Descomprime el ZIP completo en una carpeta nueva.
+2. Abre la carpeta civilworks.
+3. En Windows, ejecuta INICIAR_CIVIL_WORKS.bat.
+   Necesitas Python 3.10 o superior y conexión para instalar dependencias
+   si todavía no están instaladas.
+4. Abre http://127.0.0.1:5000 en tu navegador.
+5. Si aparece el diseño anterior, recarga con Ctrl + F5.
+
+CONSERVACIÓN
+Se mantienen los archivos de lógica, las dos bases de datos originales,
+las imágenes, las rutas y los recursos de JavaScript existentes.
+No se añadieron servicios externos ni dependencias de ejecución.
+La nueva capa visual está en static/css/premium.css.
+Se actualizaron las plantillas base, portada, ingreso, listado de módulos
+ y cabecera de módulo. Los estilos de impresión originales se conservan;
+la nueva capa se aplica solo en pantalla.
+
+VERIFICACIÓN
+- Sintaxis de los archivos Python comprobada.
+- 28 páginas autenticadas probadas en una copia de validación: inicio,
+  módulos, tareas, calendario, reportes, fundamentos, notificaciones,
+  perfil y los 20 módulos individuales. Todas respondieron correctamente.
+- Los 20 enlaces del centro de módulos apuntan a sus rutas originales.
+- Vistas de inicio, listado de módulos, ingreso y módulo individual
+  comprobadas en navegador; listado de módulos comprobado en móvil.
+- Sin desbordamiento horizontal en las vistas comprobadas.
+
+ALCANCE
+Esta entrega es una mejora visual. No constituye una auditoría de seguridad
+ni una prueba completa de todas las operaciones del sistema (edición de
+registros, generación de PDF, impresión física, etc.).
+El acceso de demostración y las configuraciones previas siguen siendo los
+originales; cambia las credenciales de demostración antes de uso real.
+Haz una copia de tus datos antes de sustituir una instalación existente.
+
+ACTUALIZACIÓN: BARRA LATERAL 3D PRO
+- Panel principal con acabado hundido y tipografía más clara.
+- Botones con relieve, bisel, sombra proyectada y efecto de presión.
+- Selección activa en violeta con borde iluminado.
+- Iconos, marca, tarjeta de usuario y pie lateral con profundidad visual.
+- Submenú de los 20 módulos integrado en una superficie interior.
+- Nueva capa independiente: static/css/sidebar-3d.css.
+El efecto 3D es visual mediante CSS; no requiere WebGL ni nuevos paquetes.
+
+ACTUALIZACIÓN: LUMINOSO 3D EN TODAS LAS PANTALLAS
+- Fondos más claros y luminosos: luces violeta, rosa y celeste sobre azul profundo.
+- Barras de avance en 3D, con brillo superior y sombra inferior.
+- Botones con relieve y efecto de presión en todas las secciones.
+- Pestañas, herramientas, filtros y barras de navegación elevadas.
+- Tarjetas, indicadores, tablas y formularios con volumen y bordes iluminados.
+- Calendario, tablero de tareas, reportes, notificaciones, fundamentos y
+  perfil reciben el mismo acabado.
+- Menú móvil: se cierra al tocar fuera de la barra o con la tecla Escape.
+- Nueva capa: static/css/luminous-3d.css (solo pantalla, no afecta impresión).

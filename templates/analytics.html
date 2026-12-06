@@ -1,0 +1,31 @@
+{% extends "app.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<div class="page-head" style="--mc:#ff7ac9">
+  <div><h1 class="page-title"><span class="em">📊</span>Analytics &amp; Dashboards</h1><p>Módulo 20 · Indicadores consolidados de los 20 módulos, tareas y reportes.</p></div>
+  <div class="actions"><button class="btn ghost" onclick="window.print()">🖨️ Imprimir</button><a class="btn" href="{{ url_for('analytics_csv') }}">📥 Exportar CSV</a></div>
+</div>
+<div class="grid g4 fade-in">
+  <div class="card kpi"><div class="ico">🧱</div><div><div class="big">{{ total }}</div><small>Registros totales</small></div></div>
+  <div class="card kpi"><div class="ico">🏁</div><div><div class="big">{{ avance }}%</div><small>Avance (completados)</small></div></div>
+  <div class="card kpi"><div class="ico">📝</div><div><div class="big">{{ stats.prioridad.values()|sum }}</div><small>Tareas totales</small></div></div>
+  <div class="card kpi"><div class="ico">📄</div><div><div class="big">{{ stats.reportes.values()|sum }}</div><small>Reportes emitidos</small></div></div>
+</div>
+<div class="card" style="margin-top:1.1rem"><h3>🏗️ Registros por módulo</h3><div class="chart" id="a-mod"></div></div>
+<div class="grid g3" style="margin-top:1.1rem">
+  <div class="card"><h3>🍩 Estatus</h3><div class="chart" id="a-est"></div></div>
+  <div class="card"><h3>🔥 Prioridad de tareas</h3><div class="chart" id="a-prio"></div></div>
+  <div class="card"><h3>📋 Columnas del tablero</h3><div class="chart" id="a-col"></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const S = {{ stats|tojson }};
+barChart('#a-mod', S.por_modulo.map(m => ({label: m.nombre, value: m.total, color: m.color, emoji: m.emoji, sub: 'M' + m.n})), {h: 300});
+donutChart('#a-est', Object.entries(S.por_estatus).map(([k, v]) => ({label: k, value: v.n, color: v.color})), 'registros');
+const PC = {alta: '#ff3b6b', media: '#ffb020', baja: '#35d07f'};
+donutChart('#a-prio', Object.entries(S.prioridad).map(([k, v]) => ({label: k, value: v, color: PC[k]})), 'tareas');
+const CC = ['#8a4dff', '#ff9ad5', '#ffb020', '#5ee7ff', '#35d07f'];
+donutChart('#a-col', Object.entries(S.columnas).map(([k, v], i) => ({label: k.replace('_', ' '), value: v, color: CC[i % 5]})), 'tareas');
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Módulos · Civil Works{% endblock %}
+{% block pagetitle %}🧱 Los 20 módulos del sistema{% endblock %}
+{% block content %}
+<div class="grid g3">
+{% for m,c in conteos %}
+<a class="card hover mod-card" href="{{ url_for('modulo', n=m.n) }}" style="--c:{{ m.color }};animation:pageIn .6s {{ loop.index*0.03 }}s both var(--ease)">
+  <div class="mi">{{ m.emoji }}</div><span class="tag">MÓDULO {{ m.n }} · {{ m.prefijo }}</span>
+  <h3>{{ m.nombre }}</h3>
+  <div class="muted small">{{ c }} registros · 3 tablas</div>
+</a>{% endfor %}
+</div>
+{% endblock %}

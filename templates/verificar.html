@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Validación criptográfica · Civil Works{% endblock %}
+{% macro body() %}
+<div class="card verify" style="border-color:{{ 'var(--baja)' if log else 'var(--alta)' }}">
+  <div class="big-e">{{ '✅' if log else '❌' }}</div>
+  <h2>{{ 'Documento auténtico' if log else 'Hash no encontrado' }}</h2>
+  {% if log %}<p class="muted" style="margin:10px 0">Emitido el <b>{{ log.created_at }}</b> por <b>{{ log.nombre or 'usuario' }}</b></p><h3>{{ log.reporte }}</h3>
+  {% else %}<p class="muted" style="margin:10px 0">Este sello no figura en el registro del sistema. El documento pudo ser alterado.</p>{% endif %}
+  <p class="hash" style="margin-top:14px">{{ hash }}</p>
+</div>{% endmacro %}
+{% block public %}<div class="auth">{{ body() }}</div>{% endblock %}
+{% block pagetitle %}Validación{% endblock %}
+{% block content %}{{ body() }}{% endblock %}

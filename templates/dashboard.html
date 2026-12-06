@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}Inicio · CIVIL WORKS ULTRA PRO{% endblock %}
+{% block pagetitle %}✦ Centro de control{% endblock %}
+{% block head %}<meta name="theme-color" content="#19052f">{% endblock %}
+{% block content %}
+<section class="ultra-hero">
+  <div class="ultra-hero-image" aria-hidden="true"></div>
+  <div class="ultra-hero-shade"></div>
+  <div class="ultra-hero-copy">
+    <span class="ultra-kicker"><i></i> SISTEMA INTEGRAL DE INGENIERÍA CIVIL</span>
+    <p class="ultra-script">Construyendo grandes sueños ♡</p>
+    <h2>CIVIL WORKS <em>ULTRA PRO</em></h2>
+    <p class="ultra-subtitle">Innovación, gestión y desarrollo en Ingeniería Civil</p>
+    <p class="ultra-welcome">¡Bienvenida/o, <strong>{{ user.nombre.split(' ')[0] }}</strong>! Tu centro de operaciones está listo.</p>
+    <div class="ultra-actions">
+      <a class="btn btn-pink" href="{{ url_for('modulos') }}">▦ Explorar 20 módulos</a>
+      <a class="btn ultra-glass-btn" href="{{ url_for('tareas') }}">＋ Nueva tarea</a>
+      <a class="btn ultra-glass-btn" href="{{ url_for('calendario') }}">▦ Calendario</a>
+    </div>
+  </div>
+  <div class="ultra-hero-meta"><span>✦ INNOVACIÓN QUE CONSTRUYE FUTURO</span><span id="heroDate">{{ fecha_panel }}</span></div>
+  <div class="hero-live-card"><span class="live-pulse"></span><div><b id="liveClock">--:--:--</b><small id="liveDate">Cargando fecha…</small></div></div>
+</section>
+
+<section class="ultra-top-widgets">
+  <article class="ultra-weather card">
+    <div class="widget-title"><span>☀️</span><div><b>Clima de tu ciudad</b><small id="weatherStatus">Consulta meteorológica</small></div></div>
+    <form id="weatherForm" class="weather-form"><input id="weatherCity" type="text" placeholder="Escribe tu ciudad…" aria-label="Ciudad para consultar clima"><button class="btn btn-sm btn-pink" type="submit">Consultar</button></form>
+    <div class="weather-result" id="weatherResult"><strong>—°</strong><span>Configura tu ciudad para ver el clima actual.</span></div>
+  </article>
+  <article class="ultra-quick card"><span class="eyebrow">ACCESOS RÁPIDOS</span><div class="quick-links"><a href="{{ url_for('tareas') }}"><i>📋</i><span>Tareas</span></a><a href="{{ url_for('calendario') }}"><i>🗓️</i><span>Agenda</span></a><a href="{{ url_for('reportes') }}"><i>📄</i><span>Reportes</span></a><a href="{{ url_for('notificaciones') }}"><i>🔔</i><span>Alertas</span></a></div></article>
+</section>
+
+<section class="ultra-kpis">
+  <article class="ultra-kpi kpi-purple"><span class="kpi-art">🧩</span><div><small>MÓDULOS DISPONIBLES</small><strong>{{ total_modulos }}</strong><span>Centro de ingeniería</span></div></article>
+  <article class="ultra-kpi kpi-pink"><span class="kpi-art">🏗️</span><div><small>OBRAS ACTIVAS</small><strong>{{ obras_activas }}</strong><span>{{ obras_finalizadas }} finalizadas</span></div></article>
+  <article class="ultra-kpi kpi-blue"><span class="kpi-art">📌</span><div><small>TAREAS PENDIENTES</small><strong>{{ total_tareas-completadas }}</strong><span>{{ completadas }} completadas</span></div></article>
+  <article class="ultra-kpi kpi-gold"><span class="kpi-art">📈</span><div><small>AVANCE DE TAREAS</small><strong>{{ avance_tareas }}%</strong><span>Según tareas registradas</span></div></article>
+</section>
+
+<section class="ultra-section module-section">
+  <div class="ultra-section-head">
+    <div><span class="eyebrow">CENTRO DE INGENIERÍA · M01—M20</span><h3>Nuestros 20 módulos especializados</h3><p>Accede directamente a cada área de gestión de tu proyecto.</p></div>
+    <div class="module-head-actions">
+      <label class="module-search" aria-label="Buscar módulo"><span>⌕</span><input id="moduleSearch" type="search" placeholder="Buscar módulo..." autocomplete="off"></label>
+      <span class="module-total-pill">✦ {{ total_modulos }} áreas</span>
+      <a class="panel-link" href="{{ url_for('modulos') }}">Ver centro completo ↗</a>
+    </div>
+  </div>
+  <div class="ultra-module-grid" id="ultraModuleGrid">
+    {% for m,c in conteos %}
+    <a class="ultra-module-card" data-module-search="{{ (m.nombre ~ ' ' ~ m.prefijo ~ ' M' ~ ('%02d'|format(m.n)))|lower }}" href="{{ url_for('modulo', n=m.n) }}" style="--module-accent:{{ m.color }};--module-delay:{{ loop.index0 * 35 }}ms">
+      <img src="{{ url_for('static', filename='img/modules/module-%02d.svg'|format(m.n)) }}" alt="Imagen del módulo {{ '%02d'|format(m.n) }}" loading="lazy">
+      <span class="module-id">M{{ '%02d'|format(m.n) }} · {{ m.prefijo }}</span><strong>{{ m.nombre }}</strong>
+      <span class="module-records">{{ c }} registros <i>↗</i></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="ultra-lower-grid">
+  <article class="card ultra-panel progress-panel">
+    <div class="ultra-panel-head"><div><span class="eyebrow">PRODUCTIVIDAD</span><h3>Avance de actividades</h3></div><span class="panel-icon">📊</span></div>
+    <div class="progress-visual"><div class="progress-ring" style="--progress:{{ avance_tareas }}"><div><strong>{{ avance_tareas }}%</strong><small>completado</small></div></div><div class="progress-legend"><p><i class="dot dot-green"></i> Finalizadas <b>{{ completadas }}</b></p><p><i class="dot dot-pink"></i> En curso <b>{{ por_estado.get('doing',0) }}</b></p><p><i class="dot dot-gold"></i> Por hacer <b>{{ por_estado.get('todo',0)+por_estado.get('backlog',0) }}</b></p></div></div>
+    <a class="panel-link" href="{{ url_for('tareas') }}">Administrar actividades →</a>
+  </article>
+
+  <article class="card ultra-panel agenda-panel">
+    <div class="ultra-panel-head"><div><span class="eyebrow">PLANIFICACIÓN</span><h3>Calendario de actividades</h3></div><a class="panel-icon panel-icon-link" href="{{ url_for('calendario') }}">🗓️</a></div>
+    <div class="mini-calendar-toolbar"><button type="button" id="miniPrev" aria-label="Mes anterior">‹</button><b id="miniMonth">—</b><button type="button" id="miniNext" aria-label="Mes siguiente">›</button></div>
+    <div class="mini-weekdays"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
+    <div class="mini-days" id="miniDays"></div>
+    <div class="mini-day-events" id="miniDayEvents" aria-live="polite">Selecciona un día para ver sus actividades.</div>
+    <div class="agenda-upcoming"><b>Próximas actividades</b>
+      {% for e in eventos %}<a href="{{ url_for('calendario') }}" class="upcoming-row"><i>{{ e.emoji or '📌' }}</i><span>{{ e.titulo }}<small>{{ e.fecha_limite }} · {{ e.prioridad|capitalize }}</small></span></a>
+      {% else %}<p class="muted small">No hay actividades futuras con fecha límite.</p>{% endfor %}
+    </div>
+  </article>
+
+  <article class="card ultra-panel finance-panel">
+    <div class="ultra-panel-head"><div><span class="eyebrow">CONTROL FINANCIERO</span><h3>Presupuesto y gastos</h3></div><span class="panel-icon">💎</span></div>
+    <div class="finance-art">💰</div><strong class="finance-count">{{ finanzas_registros }}</strong><span class="finance-caption">registros en el módulo financiero</span>
+    <p class="muted small">Los importes y gastos se consultan en los registros del módulo 10. El panel no estima montos que aún no estén estructurados.</p>
+    <a class="panel-link" href="{{ url_for('modulo', n=10) }}">Abrir Finanzas Operativas →</a>
+  </article>
+
+  <article class="card ultra-panel works-panel">
+    <div class="ultra-panel-head"><div><span class="eyebrow">ESTADO DE OBRA</span><h3>Obras activas y finalizadas</h3></div><span class="panel-icon">🏗️</span></div>
+    <div class="works-stat"><div><strong>{{ obras_activas }}</strong><span>Activas</span></div><div><strong>{{ obras_finalizadas }}</strong><span>Finalizadas</span></div><div><strong>{{ obras_total }}</strong><span>Total módulo 02</span></div></div>
+    <div class="works-bar"><i style="width:{{ (obras_finalizadas*100/(obras_total or 1))|round }}%"></i></div>
+    <p class="muted small">Indicadores calculados desde los registros y estatus del módulo 02.</p>
+    <a class="panel-link" href="{{ url_for('modulo', n=2) }}">Consultar obras →</a>
+  </article>
+
+  <article class="card ultra-panel ranking-panel">
+    <div class="ultra-panel-head"><div><span class="eyebrow">EQUIPO</span><h3>Ranking de productividad</h3></div><span class="panel-icon">🏆</span></div>
+    {% for r in ranking %}<div class="rank-row"><span class="rank-position">{{ loop.index }}</span><span class="rank-avatar">{{ r.avatar or '👷' }}</span><b>{{ r.nombre }}</b><strong>{{ r.completadas }} <small>tareas</small></strong></div>
+    {% else %}<p class="muted small">El ranking aparecerá cuando el equipo registre tareas completadas.</p>{% endfor %}
+    <a class="panel-link" href="{{ url_for('tareas') }}">Ver tareas del equipo →</a>
+  </article>
+
+  <article class="card ultra-panel notifications-panel">
+    <div class="ultra-panel-head"><div><span class="eyebrow">CENTRO DE ALERTAS</span><h3>Notificaciones pendientes</h3></div><span class="notification-count">{{ notificaciones_panel|length }}</span></div>
+    {% for n in notificaciones_panel %}<div class="notification-row"><span>{{ n.emoji or '🔔' }}</span><div><b>{{ n.titulo }}</b><small>{{ n.mensaje }}</small></div></div>
+    {% else %}<p class="muted small">¡Todo al día! No tienes notificaciones sin leer.</p>{% endfor %}
+    <a class="panel-link" href="{{ url_for('notificaciones') }}">Abrir notificaciones →</a>
+  </article>
+</section>
+
+<section class="card ultra-panel recent-docs">
+  <div class="ultra-panel-head"><div><span class="eyebrow">TRAZABILIDAD DOCUMENTAL</span><h3>Últimos reportes generados</h3></div><a class="btn btn-sm btn-pink" href="{{ url_for('reportes') }}">Centro de reportes ↗</a></div>
+  <div class="tablewrap"><table><thead><tr><th>Documento</th><th>Huella SHA-256</th><th>Estado</th></tr></thead><tbody>
+  {% for e in emisiones %}<tr><td><span class="doc-icon">PDF</span><b>{{ e.reporte }}</b></td><td><code>{{ e.hash_sha256[:28] }}…</code></td><td><span class="status-ready">● Registrado</span></td></tr>
+  {% else %}<tr><td colspan="3" class="muted">Aún no se han generado reportes.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<script id="dashboardEvents" type="application/json">{{ eventos_mes|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard-ultra.js') }}"></script>{% endblock %}

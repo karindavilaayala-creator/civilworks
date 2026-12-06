@@ -1,0 +1,8 @@
+{% extends "app.html" %}
+{% block title %}Equipo{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1 class="page-title"><span class="em">👥</span>Equipo de obra</h1><p>Usuarios del sistema (tabla <span class="mono">usuarios</span>), base del control de accesos del Módulo 5.</p></div></div>
+<div class="grid g4 fade-in">
+  {% for u in filas %}<div class="card hover" style="text-align:center"><div class="avatar" style="width:72px;height:72px;font-size:2.2rem;margin:0 auto .7rem">{{ u.avatar }}</div><h3 style="justify-content:center">{{ u.nombre }}</h3><p class="muted">{{ u.cargo }}</p><p style="margin-top:.5rem"><span class="pill" style="color:var(--pink2)">{{ u.rol }}</span></p></div>{% endfor %}
+</div>
+{% endblock %}

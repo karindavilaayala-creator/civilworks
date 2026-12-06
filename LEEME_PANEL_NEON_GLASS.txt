@@ -1,0 +1,18 @@
+CIVIL WORKS ULTRA PRO · PANEL NEON GLASS 3D
+================================================
+
+Esta versión parte del ZIP proporcionado por el usuario y actualiza:
+- Barra lateral con identidad de usuario, estado del sistema y navegación premium.
+- Estética glassmorphism rosa/violeta con acentos cian.
+- Panel central con los 20 módulos y filtro de búsqueda instantáneo.
+- Mantiene las rutas Flask, las plantillas de módulos, los modelos, vistas,
+  controladores y la base SQLite que venían en el proyecto.
+
+EJECUCIÓN EN WINDOWS
+1. Descomprimir el ZIP.
+2. Abrir la carpeta civilworks.
+3. Ejecutar INICIAR_CIVIL_WORKS.bat.
+4. Entrar a http://127.0.0.1:5000
+
+Nota: el clima depende de conexión a internet y del servicio Open-Meteo.
+Los indicadores del panel siguen basándose en los datos SQLite disponibles.

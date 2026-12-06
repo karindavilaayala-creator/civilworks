@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_logo.html" import logo %}
+{% block body %}
+{% set ruta = request.path %}
+<div class="app">
+  <aside class="sidebar">
+    <a href="{{ url_for('dashboard') }}" class="brand">{{ logo(46, 's') }}<div><b>CIVIL WORKS</b><small>SISTEMA 12 · ERP & BIM</small></div></a>
+    <nav class="nav">
+      <div class="nav-title">Principal</div>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if ruta == '/dashboard' }}"><span class="em">🏠</span>Inicio</a>
+      <a href="{{ url_for('tareas') }}" class="{{ 'active' if ruta == '/tareas' }}"><span class="em">✅</span>Tareas &amp; Backlog<span class="badge" data-tareas>{{ tareas_pend }}</span></a>
+      <a href="{{ url_for('reportes') }}" class="{{ 'active' if ruta == '/reportes' }}"><span class="em">📄</span>Reportes PDF</a>
+      <a href="{{ url_for('analytics') }}" class="{{ 'active' if ruta == '/analytics' }}"><span class="em">📊</span>Analytics</a>
+      <a href="{{ url_for('fundamentos_pagina') }}" class="{{ 'active' if ruta == '/fundamentos' }}"><span class="em">🧮</span>Fundamentos Python</a>
+      <a href="{{ url_for('impresion') }}" class="{{ 'active' if ruta.startswith('/impresion') }}"><span class="em">🖨️</span>Impresión térmica</a>
+      <a href="{{ url_for('qr_pagina') }}" class="{{ 'active' if ruta == '/qr' }}"><span class="em">🔳</span>QR &amp; Validación</a>
+      <a href="{{ url_for('usuarios') }}" class="{{ 'active' if ruta == '/usuarios' }}"><span class="em">👥</span>Equipo</a>
+      <div class="nav-title">20 Módulos</div>
+      {% for m in MODULOS %}
+      <a class="mod {{ 'active' if ruta == '/modulo/' ~ m.n }}" href="{{ url_for('modulo', n=m.n) }}"><span class="em">{{ m.emoji }}</span><span class="t">{{ m.nombre.split(' & ')[0] }}</span><span class="num">{{ '%02d' % m.n }}</span></a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <div class="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn hamb" data-nav-toggle aria-label="Menú">☰</button>
+      <label class="search"><span>🔍</span><input id="modsearch" type="search" placeholder="Buscar módulo…" autocomplete="off"></label>
+      <div class="grow"></div>
+      <span class="muted no-print" style="font-size:.85rem">📅 {{ hoy }}</span>
+
+      <div class="dd" id="dd-noti">
+        <button class="icon-btn bell {{ 'has' if no_leidas }}" data-dd aria-label="Notificaciones"><span class="bi">🔔</span><span class="count" {% if not no_leidas %}hidden{% endif %}>{{ no_leidas }}</span></button>
+        <div class="dropdown">
+          <div class="dd-head"><span>🔔 Notificaciones</span><button data-read-all>Marcar todas ✓</button></div>
+          <div class="noti-list">
+            {% for n in notis %}
+            <div class="noti {{ 'new' if not n.leida }}" data-noti-id="{{ n.id }}">
+              <div class="ico">{{ n.emoji }}</div><div><b>{{ n.titulo }}</b><p>{{ n.mensaje }}</p><small>{{ n.created_at|hace }}</small></div>
+            </div>
+            {% else %}<div class="empty">🌙 Todo tranquilo por aquí</div>{% endfor %}
+          </div>
+          <a class="btn ghost small" style="width:100%;justify-content:center;margin-top:.4rem" href="{{ url_for('notificaciones') }}">Ver todas →</a>
+        </div>
+      </div>
+
+      <div class="dd small">
+        <div class="user-chip" data-dd tabindex="0">
+          <div class="avatar">{{ g.user.avatar }}</div>
+          <div class="who"><b style="font-size:.9rem">{{ g.user.nombre.split(' ')[0] }}</b><small>{{ g.user.cargo }}</small></div>
+        </div>
+        <div class="dropdown menu">
+          <a href="{{ url_for('perfil') }}">💖 Mi perfil</a>
+          <a href="{{ url_for('notificaciones') }}">🔔 Notificaciones</a>
+          <a href="{{ url_for('portada') }}">🌌 Portada</a>
+          <a href="{{ url_for('logout') }}">🚪 Cerrar sesión</a>
+        </div>
+      </div>
+    </header>
+    {% block content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

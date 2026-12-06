@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block title %}Mi perfil · Civil Works{% endblock %}
+{% block pagetitle %}Mi perfil profesional{% endblock %}
+{% block content %}
+<div class="profile-pro" style="--profile-accent:{{ user.color }}">
+  <header class="profile-banner">
+    <div class="banner-grid"></div><div class="banner-glow"></div>
+    <div class="banner-content">
+      <div class="banner-kicker"><span class="banner-live"></span> CIVIL WORKS · ESPACIO PERSONAL</div>
+      <h1>Tu perfil, tu espacio de trabajo<span class="banner-spark"> ✦</span></h1>
+      <p>Administra tu identidad, personaliza tu experiencia y mantén tu cuenta protegida.</p>
+      <div class="banner-meta"><span>◈ PERFIL DE USUARIO</span><span>✧ CONFIGURACIÓN PERSONAL</span></div>
+    </div>
+    <div class="banner-art" aria-hidden="true">
+      <div class="banner-orbit orbit-one"></div><div class="banner-orbit orbit-two"></div>
+      <div class="banner-building">🏗️</div><span class="banner-star star-one">✦</span><span class="banner-star star-two">✧</span>
+    </div>
+  </header>
+
+  <div class="profile-layout">
+    <aside class="profile-summary">
+      <div class="summary-cover"><span>MEMBER PROFILE</span><i>✦</i></div>
+      <div class="summary-body">
+        <div class="profile-avatar-ring">
+          {% if user.foto %}<img id="photoPrev" src="{{ url_for('static', filename=user.foto) }}" alt="Foto de perfil">{% else %}<img id="photoPrev" src="" alt="Vista previa" hidden>{% endif %}
+          <div id="avPrev" {% if user.foto %}hidden{% endif %}>{{ user.avatar }}</div><span class="avatar-online"></span>
+        </div>
+        <div class="summary-identity">
+          <span class="summary-overline">BIENVENIDA</span>
+          <h2>{{ user.nombre }}</h2>
+          <span class="role-pill"><i>◆</i> {{ user.rol or 'Usuario' }}</span>
+          <p class="summary-email">✉ {{ user.email }}</p>
+        </div>
+        <div class="bio-card"><span class="bio-icon">✧</span><p>{{ user.bio or 'Agrega una frase que te represente y comparte un poco sobre ti.' }}</p></div>
+        <div class="summary-divider"><span>ACTIVIDAD DE LA CUENTA</span></div>
+        <div class="profile-stats">
+          <div class="profile-stat"><span class="stat-icon">▤</span><strong>{{ stats.tareas }}</strong><small>Tareas</small></div>
+          <div class="profile-stat"><span class="stat-icon">✓</span><strong>{{ stats.hechas }}</strong><small>Completadas</small></div>
+          <div class="profile-stat"><span class="stat-icon">▧</span><strong>{{ stats.reportes }}</strong><small>Reportes PDF</small></div>
+          <div class="profile-stat"><span class="stat-icon">♧</span><strong>{{ stats.asign }}</strong><small>Asignaciones</small></div>
+        </div>
+        <div class="member-since"><span>◷</span><div><small>MIEMBRO DESDE</small><strong>{{ user.created_at[:10] }}</strong></div><span class="member-check">✓</span></div>
+      </div>
+    </aside>
+
+    <main class="profile-settings">
+      <form class="card profile-form-card" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="form" value="datos">
+        <div class="profile-card-heading"><div class="heading-icon">✎</div><div><span class="profile-overline">PERSONALIZACIÓN</span><h3>Editar información</h3><p>Actualiza los datos que identifican tu cuenta.</p></div><span class="heading-step">01</span></div>
+        <div class="profile-form-content">
+          <label class="field-label">Foto de perfil <span>Sube una imagen personal (PNG, JPG o WEBP · máximo 4 MB)</span></label>
+          <div class="photo-upload-panel">
+            <div class="photo-upload-preview">
+              {% if user.foto %}<img id="uploadPhotoPrev" src="{{ url_for('static', filename=user.foto) }}" alt="Foto actual">{% else %}<div id="uploadPhotoPlaceholder">{{ user.avatar }}</div>{% endif %}
+            </div>
+            <div class="photo-upload-copy"><strong>Tu imagen profesional</strong><p>Personaliza tu cuenta con una fotografía. Se mostrará en el menú lateral y en la barra superior.</p>
+              <label class="btn btn-pink photo-upload-btn" for="profilePhoto">📷 Elegir fotografía</label>
+              <input id="profilePhoto" type="file" name="foto" accept="image/png,image/jpeg,image/webp" hidden>
+              <span id="photoFileName" class="field-hint">No se ha seleccionado una nueva imagen.</span>
+            </div>
+          </div>
+          <label class="field-label avatar-label">Avatar de respaldo <span>También puedes elegir un emoji de construcción</span></label>
+          <div class="avatar-picker" id="avGrid">{% for a in AVATARES %}<button type="button" class="{{ 'on' if a==user.avatar }}" data-a="{{ a }}" aria-label="Seleccionar avatar {{ loop.index }}">{{ a }}</button>{% endfor %}</div>
+          <input type="hidden" name="avatar" id="avInp" value="{{ user.avatar }}">
+          <div class="emoji-hint">👷‍♀️ 🏗️ 🚧 🦺 📐 🏢 · El avatar se mostrará si todavía no has subido una fotografía.</div>
+          <div class="profile-fields-two">
+            <div class="profile-field"><label for="profileName">Nombre completo</label><div class="input-shell"><span>♙</span><input id="profileName" name="nombre" value="{{ user.nombre }}" placeholder="Escribe tu nombre" required maxlength="100"></div></div>
+            <div class="profile-field"><label for="profileRole">Cargo o profesión</label><div class="input-shell"><span>◇</span><input id="profileRole" name="rol" value="{{ user.rol }}" placeholder="Ej. Ingeniera" maxlength="80"></div></div>
+          </div>
+          <div class="profile-field"><label for="profileBio">Sobre mí <small>· Máximo 240 caracteres</small></label><textarea id="profileBio" name="bio" rows="3" maxlength="240" placeholder="Escribe una breve descripción sobre ti...">{{ user.bio }}</textarea><div class="field-hint">Una frase breve que refleje tu personalidad y tus objetivos.</div></div>
+          <div class="profile-color-row"><div><label for="profileColor">Color de identidad</label><p>Personaliza el brillo de tu perfil.</p></div><div class="color-control"><input id="profileColor" type="color" name="color" value="{{ user.color }}"><span>Color personalizado</span></div></div>
+        </div>
+        <div class="profile-form-footer"><span>✦ Los cambios se aplicarán a tu perfil.</span><button class="btn btn-pink profile-save" type="submit">♡ Guardar cambios</button></div>
+      </form>
+
+      <form class="card profile-form-card password-card" method="post">
+        <input type="hidden" name="form" value="clave">
+        <div class="profile-card-heading"><div class="heading-icon lock-icon">⌑</div><div><span class="profile-overline">SEGURIDAD DE LA CUENTA</span><h3>Actualizar contraseña</h3><p>Protege tu acceso utilizando una contraseña segura.</p></div><span class="heading-step">02</span></div>
+        <div class="password-fields">
+          <div class="profile-field"><label for="currentPass">Contraseña actual</label><div class="input-shell"><span>▣</span><input id="currentPass" type="password" name="actual" placeholder="Ingresa tu contraseña actual" required><button class="pass-toggle" type="button" data-target="currentPass" aria-label="Mostrar contraseña">◉</button></div></div>
+          <div class="profile-field"><label for="newPass">Nueva contraseña</label><div class="input-shell"><span>♧</span><input id="newPass" type="password" name="nueva" minlength="6" placeholder="Mínimo 6 caracteres" required><button class="pass-toggle" type="button" data-target="newPass" aria-label="Mostrar contraseña">◉</button></div></div>
+        </div>
+        <div class="security-note"><span>✧</span><p>Por seguridad, utiliza una contraseña que no compartas con otras personas.</p></div>
+        <div class="profile-form-footer"><span>🔒 Tu información se mantiene privada.</span><button class="btn profile-password-save" type="submit">Actualizar contraseña →</button></div>
+      </form>
+      <div class="profile-footnote"><span>✦</span> CIVIL WORKS ERP & BIM <i>·</i> Gestión inteligente, identidad profesional.</div>
+    </main>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const photoInput=document.getElementById('profilePhoto');
+if(photoInput){photoInput.addEventListener('change',()=>{
+  const file=photoInput.files && photoInput.files[0]; if(!file)return;
+  document.getElementById('photoFileName').textContent=file.name;
+  const url=URL.createObjectURL(file);
+  const targets=['photoPrev','uploadPhotoPrev'];
+  targets.forEach(id=>{let img=document.getElementById(id);if(!img){img=document.createElement('img');img.id=id;img.alt='Vista previa de foto';const box=id==='photoPrev'?document.querySelector('.profile-avatar-ring'):document.querySelector('.photo-upload-preview');box.prepend(img);}img.src=url;img.hidden=false;});
+  const av=document.getElementById('avPrev');if(av)av.hidden=true;
+  const placeholder=document.getElementById('uploadPhotoPlaceholder');if(placeholder)placeholder.hidden=true;
+});}
+const avatarGrid=document.getElementById('avGrid');
+if(avatarGrid){avatarGrid.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;
+avatarGrid.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.getElementById('avInp').value=b.dataset.a;document.getElementById('avPrev').textContent=b.dataset.a;});}
+document.querySelectorAll('.pass-toggle').forEach(btn=>btn.addEventListener('click',()=>{const field=document.getElementById(btn.dataset.target);field.type=field.type==='password'?'text':'password';btn.textContent=field.type==='password'?'◉':'◎';}));
+</script>
+{% endblock %}

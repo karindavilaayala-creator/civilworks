@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Fundamentos · Civil Works{% endblock %}
+{% block pagetitle %}🧮 Fundamentos: variables, arrays y algoritmos{% endblock %}
+{% block content %}
+<p class="muted" style="margin-bottom:6px">Código Python real ejecutado en el servidor con ejemplos de Ingeniería Civil. Cambia los datos y pulsa <b>Ejecutar</b> 🚀</p>
+<div class="tabs">
+  <span class="tab on" data-tab="pane-variables">📦 Variables</span><span class="tab" data-tab="pane-arrays">🧱 Arrays</span>
+  <span class="tab" data-tab="pane-burbuja">🫧 Ordenar (burbuja)</span><span class="tab" data-tab="pane-binaria">🎯 Búsqueda binaria</span><span class="tab" data-tab="pane-curva_s">📈 Curva S</span>
+</div>
+
+{% macro lab(id, titulo, concepto) %}
+<div class="tabpane {{ 'on' if id=='variables' }}" id="pane-{{ id }}"><div class="grid g2">
+  <div class="card"><h3>{{ titulo }}</h3><p class="muted small" style="margin:6px 0 4px">{{ concepto }}</p>{{ caller() }}
+    <button class="btn btn-pink" style="margin-top:14px" onclick="run('{{ id }}')">🚀 Ejecutar</button><div class="result" id="out-{{ id }}" style="display:none"></div></div>
+  <div class="card"><h3>🐍 Código fuente</h3><pre class="code">{{ fuentes[id] }}</pre></div>
+</div></div>{% endmacro %}
+
+{% call lab('variables','Volumen de concreto de una losa','Variables: float, int, str, bool. Fórmula: V = largo × ancho × espesor.') %}
+<div class="row"><div><label>Largo (m)</label><input id="v-largo" type="number" step="any" value="12"></div><div><label>Ancho (m)</label><input id="v-ancho" type="number" step="any" value="8"></div></div>
+<div class="row"><div><label>Espesor (m)</label><input id="v-espesor" type="number" step="any" value="0.2"></div><div><label>Precio m³ (S/)</label><input id="v-precio" type="number" step="any" value="420"></div></div>
+{% endcall %}
+{% call lab('arrays','Costos de partidas en un array','Arrays: lista, slicing, diccionario y matriz 2D con estadística básica.') %}
+<label>Costos (separados por coma)</label><input id="a-valores" value="1200, 850.5, 3400, 760, 2100, 990">
+{% endcall %}
+{% call lab('burbuja','Ordenar cargas de vigas','Algoritmo de burbuja: compara pares adyacentes e intercambia. Complejidad O(n²).') %}
+<label>Valores (kN)</label><input id="b-valores" value="42, 17, 88, 5, 63, 29, 71">
+{% endcall %}
+{% call lab('binaria','Buscar un diámetro de varilla','Búsqueda binaria: divide el arreglo ordenado a la mitad en cada paso. Complejidad O(log n).') %}
+<label>Valores</label><input id="s-valores" value="6, 8, 12, 16, 20, 25, 32, 40"><label>Objetivo</label><input id="s-objetivo" type="number" step="any" value="25">
+{% endcall %}
+{% call lab('curva_s','Avance físico acumulado (Curva S)','Acumulado de avance mensual (%) con una suma progresiva.') %}
+<label>Avance mensual (%)</label><input id="c-valores" value="5, 8, 12, 15, 18, 16, 12, 9, 5">
+{% endcall %}
+{% endblock %}
+{% block scripts %}<script>
+const get = id => document.getElementById(id).value;
+const bodies = {
+  variables: () => ({ largo: get('v-largo'), ancho: get('v-ancho'), espesor: get('v-espesor'), precio: get('v-precio') }),
+  arrays: () => ({ valores: get('a-valores') }), burbuja: () => ({ valores: get('b-valores') }),
+  binaria: () => ({ valores: get('s-valores'), objetivo: get('s-objetivo') }), curva_s: () => ({ valores: get('c-valores') })
+};
+async function run(id) {
+  const out = document.getElementById('out-' + id); out.style.display = 'block'; out.textContent = '⏳ ejecutando...';
+  const r = await fetch('/api/algoritmo/' + id, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(bodies[id]()) });
+  const j = await r.json();
+  if (!r.ok) { out.textContent = '⚠️ ' + j.error; return; }
+  if (id === 'burbuja') {
+    out.innerHTML = '<b>Ordenado:</b> ' + esc(j.ordenado.join(', ')) + '\n<b>Intercambios:</b> ' + j.intercambios + '\n<div class="steps">' + j.pasos.map((p, i) => `<span>${i}: ${esc(p.join(' '))}</span>`).join('') + '</div>';
+  } else if (id === 'binaria') {
+    out.innerHTML = (j.encontrado ? '✅ Encontrado en el índice ' + j.indice : '❌ No encontrado') + ' en ' + j.recorrido.length + ' paso(s)\n<div class="steps">' +
+      j.recorrido.map(p => `<span>[${p.izq}..${p.der}] medio=${p.medio} → ${p.valor}</span>`).join('') + '</div>';
+  } else out.textContent = JSON.stringify(j, null, 2);
+}
+</script>{% endblock %}

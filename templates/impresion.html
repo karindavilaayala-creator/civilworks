@@ -1,0 +1,17 @@
+{% extends "app.html" %}
+{% block title %}Impresión térmica{% endblock %}
+{% block content %}
+<div class="page-head" style="--mc:#ffa6d9">
+  <div><h1 class="page-title"><span class="em">🖨️</span>Impresión térmica ESC/POS</h1>
+  <p>Módulo 18 · Genera vouchers para impresoras de 58/80 mm: vista previa, descarga del archivo <b>.escpos</b>, impresión desde el navegador o envío directo por red (puerto 9100).</p>
+  <p class="mono" style="font-size:.8rem;color:var(--pink2)">Impresora configurada: {{ cfg.get('impresora_ip') }} · {{ cfg.get('ancho_columnas') }} columnas (editable en Módulo 18 → Configuración)</p></div>
+  <a class="btn ghost" href="{{ url_for('modulo', n=18) }}">⚙️ Configurar</a>
+</div>
+<div class="grid g4 fade-in">
+  {% for m in muestras %}
+  <a class="card hover modcard" style="--mc:{{ m.color }}" href="{{ url_for('voucher', n=m.n, rid=m.reg.id) }}">
+    <div class="top"><span class="em">🧾</span><span class="n">M{{ '%02d' % m.n }}</span></div>
+    <h4>{{ m.reg.codigo }}</h4><p>{{ m.reg.descripcion }}</p><div class="foot">Ver voucher →</div>
+  </a>{% endfor %}
+</div>
+{% endblock %}
